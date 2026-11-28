@@ -1,0 +1,53 @@
+import './globals.css';
+import { SITE_URL, CO, IMG } from '@/lib/data';
+import { Header, Effects } from '@/components/client';
+import { Footer } from '@/components/ui';
+
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Harsh Poly Ropes Pvt. Ltd. | PP & HDPE Rope Manufacturer, Bhavnagar', template: '%s | Harsh Poly Ropes' },
+  description: 'ISI-marked PP ropes, HDPE ropes, plastic niwar and packet ropes from Bhavnagar, Gujarat. 8 units, 300+ tons a month, 2–45 mm.',
+  applicationName: CO.name,
+  keywords: ['PP rope manufacturer', 'polypropylene rope', 'HDPE rope', 'plastic niwar', 'rope manufacturer Gujarat', 'rope manufacturer Bhavnagar', 'ISI rope', 'Polygold rope'],
+  formatDetection: { telephone: false },
+};
+export const viewport = { themeColor: '#0b0c0e', width: 'device-width', initialScale: 1 };
+
+// Structured data: tells Google this is a manufacturer with an address, phone and products
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': SITE_URL + '/#org',
+  name: CO.name,
+  url: SITE_URL,
+  logo: IMG + 'logo.png',
+  foundingDate: '1980',
+  email: CO.email,
+  telephone: CO.tel[0],
+  numberOfEmployees: { '@type': 'QuantitativeValue', value: 30 },
+  taxID: CO.gst,
+  address: { '@type': 'PostalAddress', streetAddress: CO.street, addressLocality: CO.city, addressRegion: CO.region, postalCode: CO.pin, addressCountry: 'IN' },
+  sameAs: [CO.facebook, CO.instagram, CO.youtube],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: CO.tel[0], contactType: 'sales', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] }],
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en-IN">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="preconnect" href="https://harshpolyropes.com" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </head>
+      <body className="on-dark">
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <Effects />
+      </body>
+    </html>
+  );
+}
