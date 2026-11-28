@@ -21,7 +21,7 @@ const jsonLd = {
   '@id': SITE_URL + '/#org',
   name: CO.name,
   url: SITE_URL,
-  logo: IMG + 'logo.png',
+  logo: SITE_URL + '/brand/logo.png',
   foundingDate: '1980',
   email: CO.email,
   telephone: CO.tel[0],

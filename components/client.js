@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IMG, CO, NAV, PRODUCTS, CATS, slug } from '@/lib/data';
+import { IMG, BASE, CO, NAV, PRODUCTS, CATS, slug } from '@/lib/data';
 import { Icon, ProductTile } from './ui';
 
 /* Header: transparent over the hero, solid on scroll, full-screen menu on mobile */
@@ -23,7 +23,8 @@ export function Header() {
   return (
     <header className={`hdr${solid ? ' solid' : ''}`}><div className="wrap">
       <Link className="brand" href="/" aria-label="Harsh Poly Ropes home">
-        <span className="logo-plate"><img src={IMG + 'logo.png'} alt="Harsh Poly Ropes Pvt. Ltd." width="150" height="48" /></span>
+        <img className="logo logo-l" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd. – We Define Strength" width="160" height="50" />
+        <img className="logo logo-d" src={`${BASE}/brand/logo.png`} alt="" aria-hidden="true" width="160" height="50" />
       </Link>
       <nav className="nav" aria-label="Main">
         {NAV().map(([h, t]) => (

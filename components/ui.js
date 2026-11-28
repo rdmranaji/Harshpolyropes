@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { IMG, STATS, FAQ, CO, waLink, NAV, CATS, slug } from '@/lib/data';
+import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, CATS, slug } from '@/lib/data';
 
 const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7 };
 export const Icon = {
@@ -85,7 +85,7 @@ export function Footer() {
       <footer className="ftr"><div className="wrap">
         <div className="ftr-top">
           <div className="ftr-brand">
-            <span className="logo-plate"><img src={IMG + 'logo.png'} alt="Harsh Poly Ropes" width="150" height="48" loading="lazy" /></span>
+            <img className="logo" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd." width="190" height="60" loading="lazy" />
             <p>PP ropes, HDPE ropes, plastic niwar and packet ropes, manufactured in Bhavnagar, Gujarat. In the rope trade since 1980.</p>
             <div className="certs"><span><Icon.shield /> ISI marked</span><span><Icon.shield /> BIS approved</span><span>MSME registered</span></div>
           </div>
