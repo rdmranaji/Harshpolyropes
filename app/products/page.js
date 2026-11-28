@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { IMG, CO, PRODUCTS, CATS, SITE_URL, waLink, slug, seo } from '@/lib/data';
 import { Icon, PageHero } from '@/components/ui';
 import { ProductBrowser } from '@/components/client';
@@ -43,7 +44,7 @@ export default function Products() {
                 : <p className="muted">Full specifications are shared with your quote.</p>}
               <div className="hero-btns">
                 <a className="btn" href={waLink(`Hello, I need a quote for ${p.full}.`)} target="_blank" rel="noopener"><Icon.wa /> Ask for price</a>
-                <a className="btn btn-line-d" href={`/contact/?product=${p.id}#quote`}>Send enquiry</a>
+                <Link className="btn btn-line-d" href={`/contact/?product=${p.id}#quote`}>Send enquiry</Link>
               </div>
             </div>
           </article>

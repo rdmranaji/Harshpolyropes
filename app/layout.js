@@ -10,6 +10,7 @@ export const metadata = {
   applicationName: CO.name,
   keywords: ['PP rope manufacturer', 'polypropylene rope', 'HDPE rope', 'plastic niwar', 'rope manufacturer Gujarat', 'rope manufacturer Bhavnagar', 'ISI rope', 'Polygold rope'],
   formatDetection: { telephone: false },
+  ...(process.env.BASE_PATH ? { robots: { index: false, follow: false } } : {}),
 };
 export const viewport = { themeColor: '#0b0c0e', width: 'device-width', initialScale: 1 };
 
