@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { IMG, CO, PRODUCTS, CATS, SECTORS, ALL_INDUSTRIES, POSTS, BLOG_ENABLED, waLink, slug, seo } from '@/lib/data';
-import { Icon, Stats, ProductTile, Faq, PostCards } from '@/components/ui';
+import { IMG, CO, PRODUCTS, GROUPS, APPLICATIONS, ALL_INDUSTRIES, POSTS, BLOG_ENABLED, waLink, seo, productsIn } from '@/lib/data';
+import { Icon, Stats, ProductTile, Faq, PostCards, OnlineGrid, MapEmbed, asset } from '@/components/ui';
 
 export const metadata = seo({
   title: { absolute: 'Harsh Poly Ropes Pvt. Ltd. | PP & HDPE Rope Manufacturer, Bhavnagar' },
-  description: 'ISI-marked PP ropes, HDPE ropes, plastic niwar and packet ropes from Bhavnagar, Gujarat. 8 units, 300+ tons a month, 2–45 mm. Request a quote.',
+  description: 'Manufacturer of Polygold, Goldmedal and Everest ropes and branded monofilament niwar in Bhavnagar, Gujarat. ISI marked, 8 units, 300+ tons a month. Request a quote or become a dealer.',
   path: '/',
 });
 
@@ -29,7 +29,7 @@ export default function Home() {
           <p className="lead rise d2">ISI-marked polypropylene and HDPE ropes from eight manufacturing units, supplying traders, industry and government across India.</p>
           <div className="hero-btns rise d3">
             <Link className="btn btn-lg" href="/products/">Explore products <Icon.arrow /></Link>
-            <a className="btn btn-lg btn-glass" href={CO.brochure} target="_blank" rel="noopener"><Icon.dl /> Download brochure</a>
+            <a className="btn btn-lg btn-glass" href={asset(CO.brochure)} target="_blank" rel="noopener"><Icon.dl /> Company profile (PDF)</a>
           </div>
         </div>
         <div className="wrap hero-foot rise d4"><Stats cls="glass" /></div>
@@ -37,21 +37,21 @@ export default function Home() {
 
       <section className="sec intro"><div className="wrap intro-in">
         <p className="eyebrow reveal">Who we are</p>
-        <p className="statement reveal">Harsh Poly Ropes makes <em>PP ropes, HDPE ropes, plastic niwar and packet ropes</em> for more than fifty industries, from fishing fleets and farms to railways, ports and defence.</p>
+        <p className="statement reveal">Harsh Poly Ropes makes <em>polypropylene rope, HDPE rope and monofilament niwar</em> under thirteen brands, for fishing fleets and farms, ports and factories, dealers and households across India.</p>
         <div className="intro-pills reveal">
           <span><Icon.shield /> ISI marked, BIS approved</span><span><Icon.factory /> 8 manufacturing units</span>
-          <span><Icon.layers /> 100% virgin raw material</span><span><Icon.truck /> Dispatch in 15–20 days</span>
+          <span><Icon.layers /> 13 product brands</span><span><Icon.truck /> Dispatch in 15–20 days</span>
         </div>
       </div></section>
 
       <section className="sec pt0"><div className="wrap">
-        <div className="sec-h reveal"><div><p className="eyebrow">Product range</p><h2>Four categories. One standard of strength.</h2></div>
+        <div className="sec-h reveal"><div><p className="eyebrow">Product range</p><h2>Three families. Thirteen brands.</h2></div>
           <Link className="tlink" href="/products/">All products <Icon.arrow /></Link></div>
-        <div className="cats">
-          {CATS.map((c) => (
-            <Link className="cat-tile reveal" key={c.name} href={`/products/#${slug(c.name)}`}>
-              <img src={IMG + c.img} alt={c.name} loading="lazy" />
-              <div><h3>{c.name}</h3><p>{c.d}</p><span className="circ"><Icon.arrow /></span></div>
+        <div className="cats cats-3">
+          {GROUPS.map((g) => (
+            <Link className={`cat-tile reveal${g.img ? '' : ' cat-tile-none'}`} key={g.id} href={`/products/#${g.id}`}>
+              {g.img && <img src={IMG + g.img} alt={g.name} loading="lazy" />}
+              <div><span className="cat-count">{productsIn(g.id).length} brands</span><h3>{g.name}</h3><p>{g.d}</p><span className="circ"><Icon.arrow /></span></div>
             </Link>
           ))}
         </div>
@@ -65,14 +65,14 @@ export default function Home() {
           <dl className="kv">{flag.specs.slice(0, 4).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
           <div className="hero-btns">
             <a className="btn" href={waLink('Hello, I need a quote for Polygold PP rope.')} target="_blank" rel="noopener"><Icon.wa /> Ask for price</a>
-            <Link className="btn btn-line-l" href="/products/#polygold">Full specifications</Link>
+            <Link className="btn btn-line-l" href="/products/polygold-pp-rope/">Full specifications</Link>
           </div>
         </div>
       </div></section>
 
       <section className="sec"><div className="wrap">
-        <div className="sec-h reveal"><div><p className="eyebrow">Best sellers</p><h2>Re-ordered every month</h2></div></div>
-        <div className="ptiles two">{PRODUCTS.slice(1, 3).map((p) => <ProductTile key={p.id} p={p} />)}</div>
+        <div className="sec-h reveal"><div><p className="eyebrow">Popular brands</p><h2>One from every family</h2></div></div>
+        <div className="ptiles">{['goldmedal-pp-rope', 'everest-hdpe-rope', 'supremo-niwar'].map((id) => <ProductTile key={id} p={PRODUCTS.find((p) => p.id === id)} />)}</div>
       </div></section>
 
       <section className="sec dark"><div className="wrap">
@@ -89,12 +89,14 @@ export default function Home() {
       </div></section>
 
       <section className="sec ind">
-        <div className="wrap"><div className="sec-h reveal"><div><p className="eyebrow">Industries</p><h2>Wherever something needs holding</h2></div>
-          <Link className="tlink" href="/industries/">See all industries <Icon.arrow /></Link></div></div>
+        <div className="wrap"><div className="sec-h reveal"><div><p className="eyebrow">Application-wise products</p><h2>Wherever something needs holding</h2></div>
+          <Link className="tlink" href="/applications/">Full application guide <Icon.arrow /></Link></div></div>
         <div className="marquee" aria-hidden="true"><div>{[...ALL_INDUSTRIES, ...ALL_INDUSTRIES].map((i, n) => <span key={n}>{i}</span>)}</div></div>
         <div className="wrap ind-row">
-          {SECTORS.slice(0, 4).map(([t, img]) => (
-            <Link className="ind-card reveal" key={t} href="/industries/" style={{ '--img': `url('${IMG}${img}')` }}><span>{t}</span></Link>
+          {APPLICATIONS.filter((a) => a.img).slice(0, 4).map((a) => (
+            <Link className="ind-card reveal" key={a.id} href={`/applications/#${a.id}`} style={{ '--img': `url('${IMG}${a.img}')` }}>
+              <span>{a.name}<small>{a.groups.map((g) => GROUPS.find((x) => x.id === g).short).join(' · ')}</small></span>
+            </Link>
           ))}
         </div>
       </section>
@@ -109,6 +111,23 @@ export default function Home() {
           <div className="posts"><PostCards posts={POSTS.slice(0, 3)} /></div>
         </div></section>
       )}
+
+      <section className="sec dealer-band"><div className="wrap dealer-in reveal">
+        <div><p className="eyebrow">Dealers wanted</p><h2>Sell Harsh ropes &amp; niwar<br /><span className="soft">in your area.</span></h2>
+          <p className="lead">Factory rates, 13 brands and steady supply. Apply in two minutes.</p></div>
+        <div className="cta-btns"><Link className="btn btn-lg" href="/dealer/">Become a dealer <Icon.arrow /></Link>
+          <a className="btn btn-lg btn-line" href={waLink('Hello, I want to become a Harsh Poly Ropes dealer.')} target="_blank" rel="noopener"><Icon.wa /> WhatsApp</a></div>
+      </div></section>
+
+      <section className="sec"><div className="wrap split top">
+        <div className="reveal"><p className="eyebrow">Digital presence</p><h2>Find us online</h2>
+          <p className="muted">Verified listings, reviews, videos and directions to the factory.</p>
+          <OnlineGrid /></div>
+        <div className="reveal"><p className="eyebrow">Visit the factory</p><h2>GIDC Chitra, Bhavnagar</h2>
+          <p className="muted">{CO.address}</p>
+          <MapEmbed />
+          <a className="tlink" style={{ marginTop: '1rem' }} href={CO.maps} target="_blank" rel="noopener">Get directions <Icon.arrow /></a></div>
+      </div></section>
 
       <section className="sec"><div className="wrap faq-in">
         <div className="reveal"><p className="eyebrow">FAQ</p><h2>Before you order</h2>

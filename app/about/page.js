@@ -1,22 +1,24 @@
 import { IMG, CO, seo } from '@/lib/data';
-import { PageHero, Stats } from '@/components/ui';
+import Link from 'next/link';
+import { PageHero, Stats, OnlineGrid, Icon, asset } from '@/components/ui';
 
 export const metadata = seo({
-  title: 'Company | Rope Manufacturer Since 1980',
+  title: 'Company Profile | Rope & Niwar Manufacturer Since 1980',
   description: 'From a 1980 trading unit to eight rope manufacturing units in Bhavnagar with 300+ tons per month capacity. ISI-marked, BIS-approved products.',
   path: '/about/', image: 'slides/slider2.jpg',
 });
 
 const PROFILE = [
-  ['Company', CO.name], ['Established', '1980 (group)'], ['Products', 'PP ropes, HDPE ropes, plastic niwar, packet ropes'],
+  ['Company', CO.name], ['Established', '1980 (group)'], ['Products', 'Polypropylene rope, HDPE rope, monofilament niwar (13 brands)'],
   ['Capacity', '300+ tons a month, target 500'], ['Facilities', '8 manufacturing units, 25,000 sq ft factory'], ['Team', '30 people'],
   ['Certification', 'ISI marked, BIS approved'], ['Delivery', '15–20 days from order, across India'],
+  ['Exhibitions', 'Plastindia 2026, Plastasia 2025, Plastfocus 2024'],
 ];
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="Company" title="Four decades of" soft="rope making." sub="From one trading unit in 1980 to eight manufacturing units today." img="slides/slider2.jpg" />
+      <PageHero eyebrow="Company profile" title="Four decades of" soft="rope making." sub="From one trading unit in 1980 to eight manufacturing units today." img="slides/slider2.jpg" />
       <section className="sec"><div className="wrap split">
         <div className="reveal"><p className="eyebrow">Our story</p><h2>Quality and strength are our motto</h2>
           <p>Harsh Poly Ropes began in 1980 as a rope trading unit in Bhavnagar, Gujarat. As demand grew, we moved into manufacturing and opened new units one by one.</p>
@@ -34,7 +36,9 @@ export default function About() {
         </ol>
       </div></section>
       <section className="sec"><div className="wrap split top">
-        <div className="reveal"><p className="eyebrow">Company profile</p><h2>At a glance</h2></div>
+        <div className="reveal"><p className="eyebrow">Company profile</p><h2>At a glance</h2>
+          <p className="muted" style={{ margin: '1rem 0 1.6rem' }}>Download the full company profile with all brands and contact details.</p>
+          <a className="btn" href={asset(CO.brochure)} target="_blank" rel="noopener"><Icon.dl /> Company profile (PDF)</a></div>
         <dl className="kv kv-table reveal">
           {PROFILE.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
           <div><dt>Registrations</dt><dd>GSTIN {CO.gst}<br />{CO.udyam}</dd></div>
@@ -51,6 +55,11 @@ export default function About() {
           <div className="reveal"><h3>Mission</h3><p>Make strong, consistent rope from quality raw material and deliver it on time.</p></div>
           <div className="reveal"><h3>Values</h3><p>Quality first, fair rates, and long relationships with dealers and buyers.</p></div>
         </div>
+      </div></section>
+      <section className="sec"><div className="wrap">
+        <div className="sec-h reveal"><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div>
+          <Link className="tlink" href="/dealer/">Become a dealer <Icon.arrow /></Link></div>
+        <OnlineGrid />
       </div></section>
     </>
   );

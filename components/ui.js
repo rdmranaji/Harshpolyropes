@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, CATS, slug } from '@/lib/data';
+import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, GROUPS, ONLINE, groupOf } from '@/lib/data';
+
+export const asset = (p) => (p.startsWith('/') ? BASE + p : p);
 
 const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7 };
 export const Icon = {
@@ -38,16 +40,48 @@ export function Stats({ cls = '' }) {
   );
 }
 
-export function ProductTile({ p }) {
+/* Product photo, or a branded tile when no real photo exists yet (never a photo of a different product) */
+export function Thumb({ p, eager = false }) {
+  if (p.img) return <img src={IMG + p.img} alt={p.full} loading={eager ? 'eager' : 'lazy'} />;
+  const g = groupOf(p);
   return (
-    <Link className="ptile reveal" href={`/products/#${p.id}`} data-cat={p.cat}
-      data-search={`${p.full} ${p.model} ${p.cat} ${p.desc}`.toLowerCase()}>
-      <div className="ptile-img"><img src={IMG + p.img} alt={p.full} loading="lazy" /></div>
+    <div className={`pthumb g-${p.group}`} role="img" aria-label={p.full}>
+      <span className="pthumb-g">{g?.short}</span>
+      <b>{p.name}</b>
+      <span className="pthumb-b">Harsh Poly Ropes</span>
+    </div>
+  );
+}
+
+export function ProductTile({ p }) {
+  const g = groupOf(p);
+  return (
+    <Link className="ptile reveal" href={`/products/${p.id}/`} data-group={p.group}>
+      <div className="ptile-img"><Thumb p={p} /></div>
       <div className="ptile-txt">
-        <span className="cat">{p.cat}</span><h3>{p.name}</h3><p>{p.line}</p>
-        <span className="go">View specifications <Icon.arrow /></span>
+        <span className="cat">{g?.name}</span><h3>{p.full}</h3><p>{p.line}</p>
+        <span className="go">View details <Icon.arrow /></span>
       </div>
     </Link>
+  );
+}
+
+export function OnlineGrid({ dark = false }) {
+  return (
+    <div className={`online${dark ? ' online-d' : ''}`}>
+      {ONLINE.map((o) => (
+        <a key={o.name} className="online-i reveal" href={o.url} target="_blank" rel="noopener">
+          <b>{o.name}</b><small>{o.note}</small><Icon.arrow />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function MapEmbed() {
+  return (
+    <iframe className="map" title="Harsh Poly Ropes factory location" loading="lazy"
+      src="https://maps.google.com/maps?q=Harsh%20Poly%20Ropes%20Pvt%20Ltd%20GIDC%20Chitra%20Bhavnagar&output=embed" />
   );
 }
 
@@ -79,31 +113,29 @@ export function Footer() {
           <h2>Tell us the size and quantity.<br /><span className="soft">We&apos;ll send the right grade and a price.</span></h2></div>
         <div className="cta-btns">
           <a className="btn btn-lg" href={waLink()} target="_blank" rel="noopener"><Icon.wa /> WhatsApp us</a>
-          <Link className="btn btn-lg btn-line" href="/contact/#quote">Send an enquiry <Icon.arrow /></Link>
+          <Link className="btn btn-lg btn-line" href="/dealer/">Become a dealer <Icon.arrow /></Link>
         </div>
       </div></section>
       <footer className="ftr"><div className="wrap">
         <div className="ftr-top">
           <div className="ftr-brand">
             <img className="logo" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd." width="190" height="60" loading="lazy" />
-            <p>PP ropes, HDPE ropes, plastic niwar and packet ropes, manufactured in Bhavnagar, Gujarat. In the rope trade since 1980.</p>
+            <p>Polypropylene rope, HDPE rope and monofilament niwar under 13 brands, manufactured in Bhavnagar, Gujarat. In the rope trade since 1980.</p>
             <div className="certs"><span><Icon.shield /> ISI marked</span><span><Icon.shield /> BIS approved</span><span>MSME registered</span></div>
           </div>
-          <div><h4>Company</h4><ul>{NAV().map(([h, t]) => <li key={h}><Link href={h}>{t}</Link></li>)}</ul></div>
+          <div><h4>Company</h4><ul>{[['/', 'Home'], ['/about/', 'Company profile'], ...NAV().slice(1)].map(([h, t]) => <li key={h}><Link href={h}>{t === 'Dealers' ? 'Become a dealer' : t}</Link></li>)}</ul></div>
           <div><h4>Products</h4><ul>
-            {CATS.map((c) => <li key={c.name}><Link href={`/products/#${slug(c.name)}`}>{c.name}</Link></li>)}
-            <li><a href={CO.brochure} target="_blank" rel="noopener">Brochure (PDF)</a></li>
+            {GROUPS.map((g) => <li key={g.id}><Link href={`/products/#${g.id}`}>{g.name}</Link></li>)}
+            <li><Link href="/applications/">Application guide</Link></li>
+            <li><a href={asset(CO.brochure)} target="_blank" rel="noopener">Company profile (PDF)</a></li>
           </ul></div>
           <div><h4>Get in touch</h4><ul className="ci">
             <li><a href={`tel:${CO.tel[0]}`}>{CO.phones[0]}</a></li><li><a href={`tel:${CO.tel[1]}`}>{CO.phones[1]}</a></li>
             <li><a href={`mailto:${CO.email}`}>{CO.email}</a></li>
             <li><a href={CO.maps} target="_blank" rel="noopener">{CO.address}</a></li>
           </ul>
-            <div className="soc">
-              <a href={CO.facebook} target="_blank" rel="noopener">Facebook</a>
-              <a href={CO.instagram} target="_blank" rel="noopener">Instagram</a>
-              <a href={CO.youtube} target="_blank" rel="noopener">YouTube</a>
-            </div>
+            <h4 className="ftr-h2">Find us online</h4>
+            <div className="soc">{ONLINE.map((o) => <a key={o.name} href={o.url} target="_blank" rel="noopener">{o.name}</a>)}</div>
           </div>
         </div>
         <div className="legal">

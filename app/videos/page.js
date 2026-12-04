@@ -1,5 +1,5 @@
 import { IMG, CO, VIDEOS, seo } from '@/lib/data';
-import { PageHero } from '@/components/ui';
+import { PageHero, Icon } from '@/components/ui';
 
 export const metadata = seo({
   title: 'Videos',
@@ -12,19 +12,17 @@ export default function Videos() {
     <>
       <PageHero eyebrow="Videos" title="See the rope" soft="being made." sub="Production, testing and product films." img="slides/slider2.jpg" />
       <section className="sec"><div className="wrap">
-        {VIDEOS.length ? (
-          <div className="vgrid">
+        <div className="vplaylist reveal">
+          <iframe src={`https://www.youtube-nocookie.com/embed/videoseries?list=UU${CO.ytChannelId.slice(2)}`} title="Harsh Poly Ropes videos" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+        </div>
+        <p className="center"><a className="btn btn-line-d" href={CO.youtube} target="_blank" rel="noopener">Open our YouTube channel <Icon.arrow /></a></p>
+        {VIDEOS.length > 0 && (
+          <div className="vgrid" style={{ marginTop: '3rem' }}>
             {VIDEOS.map((v) => (
-              <div className="vid reveal" key={v}>
-                <iframe src={`https://www.youtube-nocookie.com/embed/${v}`} title="Harsh Poly Ropes video" loading="lazy" allowFullScreen />
-              </div>
+              <div className="vid reveal" key={v}><iframe src={`https://www.youtube-nocookie.com/embed/${v}`} title="Harsh Poly Ropes video" loading="lazy" allowFullScreen /></div>
             ))}
           </div>
-        ) : (
-          <a className="vfeature reveal" href={CO.youtube} target="_blank" rel="noopener" style={{ '--img': `url('${IMG}slides/slider1.jpg')` }}>
-            <span className="play">▶</span>
-            <div><p className="eyebrow">YouTube</p><h2>Watch our production lines</h2><p>Production, testing and products on the Harsh Poly Ropes channel.</p></div>
-          </a>
         )}
       </div></section>
     </>

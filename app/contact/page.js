@@ -1,5 +1,5 @@
 import { CO, waLink, seo } from '@/lib/data';
-import { Icon, PageHero } from '@/components/ui';
+import { Icon, PageHero, OnlineGrid, MapEmbed } from '@/components/ui';
 import { QuoteForm } from '@/components/client';
 
 export const metadata = seo({
@@ -18,10 +18,13 @@ export default function Contact() {
           <a className="cline" href={`tel:${CO.tel[0]}`}><span className="ic"><Icon.phone /></span><span><small>Call</small>{CO.phones[0]}<br />{CO.phones[1]}</span></a>
           <a className="cline" href={`mailto:${CO.email}`}><span className="ic"><Icon.mail /></span><span><small>Email</small>{CO.email}</span></a>
           <a className="cline" href={CO.maps} target="_blank" rel="noopener"><span className="ic"><Icon.pin /></span><span><small>Factory &amp; office</small>{CO.address}</span></a>
-          <iframe className="map" title="Harsh Poly Ropes location" loading="lazy"
-            src="https://maps.google.com/maps?q=Harsh%20Poly%20Ropes%20GIDC%20Chitra%20Bhavnagar&output=embed" />
+          <MapEmbed />
         </div>
         <QuoteForm />
+      </div></section>
+      <section className="sec soft-bg"><div className="wrap">
+        <div className="sec-h reveal"><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div></div>
+        <OnlineGrid />
       </div></section>
     </>
   );

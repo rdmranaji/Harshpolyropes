@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IMG, BASE, CO, NAV, PRODUCTS, CATS, slug } from '@/lib/data';
+import { IMG, BASE, CO, NAV, PRODUCTS, GROUPS, productsIn } from '@/lib/data';
 import { Icon, ProductTile } from './ui';
 
 /* Header: transparent over the hero, solid on scroll, full-screen menu on mobile */
@@ -80,37 +80,54 @@ export function Effects() {
   return null;
 }
 
-/* Products: search + category filter */
+/* Products: search + family filter, grouped by family */
 export function ProductBrowser() {
   const [q, setQ] = useState('');
-  const [cat, setCat] = useState('all');
+  const [grp, setGrp] = useState('all');
   useEffect(() => {
-    const map = Object.fromEntries(CATS.map((c) => [slug(c.name), c.name]));
-    const h = window.location.hash.slice(1);
-    if (map[h]) setCat(map[h]);
+    const read = () => { const h = window.location.hash.slice(1); if (GROUPS.some((g) => g.id === h)) setGrp(h); };
+    read(); window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
   }, []);
   const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const list = PRODUCTS.filter((p) => {
-    const hay = `${p.full} ${p.model} ${p.cat} ${p.desc}`.toLowerCase();
-    return (cat === 'all' || p.cat === cat) && words.every((w) => /^\d+(mm)?$/.test(w) || hay.includes(w));
-  });
+  const match = (p) => {
+    const g = GROUPS.find((x) => x.id === p.group);
+    const hay = `${p.full} ${p.model} ${g.name} ${g.short} ${p.desc}`.toLowerCase();
+    return words.every((w) => /^\d+(mm)?$/.test(w) || hay.includes(w));
+  };
+  const shown = GROUPS.filter((g) => grp === 'all' || g.id === grp)
+    .map((g) => ({ g, list: productsIn(g.id).filter(match) })).filter((x) => x.list.length);
   return (
     <>
       <div className="toolbar reveal">
         <label className="search"><Icon.arrow />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: PP, HDPE, niwar, Polygold…" aria-label="Search products" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: Polygold, HDPE, niwar, Utsav…" aria-label="Search products" />
         </label>
         <div className="chips">
-          {['all', ...CATS.map((c) => c.name)].map((c) => (
-            <button key={c} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)}>{c === 'all' ? 'All' : c}</button>
+          {[['all', 'All products'], ...GROUPS.map((g) => [g.id, g.name])].map(([id, n]) => (
+            <button key={id} className={`chip${grp === id ? ' on' : ''}`} onClick={() => setGrp(id)}>{n}</button>
           ))}
         </div>
       </div>
-      <div className="ptiles" id="pgrid">{list.map((p) => <ProductTile key={p.id} p={p} />)}</div>
-      {!list.length && <p className="muted empty">No match. <Link className="ul" href="/contact/#quote">Tell us what you need</Link> and we will check.</p>}
+      {shown.map(({ g, list }) => (
+        <div className="pgroup" key={g.id}>
+          <div className="pgroup-h"><h2>{g.name}</h2><p>{g.intro}</p></div>
+          <div className="ptiles">{list.map((p) => <ProductTile key={p.id} p={p} />)}</div>
+        </div>
+      ))}
+      {!shown.length && <p className="muted empty">No match. <Link className="ul" href="/contact/#quote">Tell us what you need</Link> and we will check.</p>}
     </>
   );
 }
+
+const sendTo = (via, title, lines) => {
+  const text = [`*${title}*`, ...lines].join('\n');
+  if (via === 'mail') window.location.href = `mailto:${CO.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text.replace(/\*/g, ''))}`;
+  else window.open(`https://wa.me/${CO.wa}?text=${encodeURIComponent(text)}`, '_blank');
+};
+const ProductOptions = () => GROUPS.map((g) => (
+  <optgroup key={g.id} label={g.name}>{productsIn(g.id).map((p) => <option key={p.id} value={p.id}>{p.full}</option>)}</optgroup>
+));
 
 /* Quote form: sends the filled details to WhatsApp or email */
 export function QuoteForm() {
@@ -122,17 +139,14 @@ export function QuoteForm() {
   const submit = (e) => {
     e.preventDefault();
     const via = e.nativeEvent.submitter?.value || 'wa';
-    const d = new FormData(e.currentTarget);
     const label = { name: 'Name', company: 'Company', phone: 'Phone', city: 'City', type: 'Buyer type', size: 'Size', qty: 'Quantity', msg: 'Message' };
-    const lines = ['*New enquiry from website*'];
-    for (const [k, v] of d.entries()) {
+    const lines = [];
+    for (const [k, v] of new FormData(e.currentTarget).entries()) {
       if (!v) continue;
       if (k === 'product') lines.push('Product: ' + (PRODUCTS.find((p) => p.id === v)?.full || 'Other / not sure'));
       else lines.push(`${label[k] || k}: ${v}`);
     }
-    const text = lines.join('\n');
-    if (via === 'mail') window.location.href = `mailto:${CO.email}?subject=${encodeURIComponent('Rope enquiry from website')}&body=${encodeURIComponent(text.replace(/\*/g, ''))}`;
-    else window.open(`https://wa.me/${CO.wa}?text=${encodeURIComponent(text)}`, '_blank');
+    sendTo(via, 'New enquiry from website', lines);
   };
   return (
     <form className="qform reveal" id="quote" onSubmit={submit}>
@@ -141,11 +155,48 @@ export function QuoteForm() {
       <div className="row"><label>Phone / WhatsApp*<input name="phone" required inputMode="tel" autoComplete="tel" /></label><label>City<input name="city" /></label></div>
       <div className="row">
         <label>Product<select name="product" value={product} onChange={(e) => setProduct(e.target.value)}>
-          {PRODUCTS.map((p) => <option key={p.id} value={p.id}>{p.full}</option>)}<option value="other">Other / not sure</option></select></label>
+          <ProductOptions /><option value="other">Other / not sure</option></select></label>
         <label>I am a<select name="type"><option>Trader / dealer</option><option>Factory / end user</option><option>Government / tender supplier</option><option>Farmer / fisherman</option><option>Other</option></select></label>
       </div>
-      <div className="row"><label>Size (mm)<input name="size" placeholder="e.g. 10 mm" /></label><label>Quantity<input name="qty" placeholder="e.g. 500 kg" /></label></div>
+      <div className="row"><label>Size (mm / width)<input name="size" placeholder="e.g. 10 mm" /></label><label>Quantity<input name="qty" placeholder="e.g. 500 kg" /></label></div>
       <label>Message<textarea name="msg" rows={4} placeholder="Colour, length, application, delivery city…" /></label>
+      <div className="hero-btns">
+        <button className="btn" type="submit" value="wa"><Icon.wa /> Send on WhatsApp</button>
+        <button className="btn btn-line-d" type="submit" value="mail"><Icon.mail /> Send by email</button>
+      </div>
+    </form>
+  );
+}
+
+/* Dealer / distributor application */
+export function DealerForm() {
+  const submit = (e) => {
+    e.preventDefault();
+    const via = e.nativeEvent.submitter?.value || 'wa';
+    const fd = new FormData(e.currentTarget);
+    const label = { name: 'Name', firm: 'Firm name', phone: 'Phone / WhatsApp', email: 'Email', city: 'City', district: 'District', state: 'State',
+      gst: 'GSTIN', business: 'Current business', years: 'Years in business', volume: 'Expected monthly volume', area: 'Area to cover', msg: 'Message' };
+    const lines = [];
+    for (const [k, v] of fd.entries()) if (v && k !== 'products') lines.push(`${label[k] || k}: ${v}`);
+    const prods = fd.getAll('products');
+    if (prods.length) lines.push('Interested in: ' + prods.join(', '));
+    sendTo(via, 'New dealer application from website', lines);
+  };
+  return (
+    <form className="qform reveal" id="dealer-form" onSubmit={submit}>
+      <h2>Dealer application</h2><p className="muted">Takes two minutes. Our marketing team will call you back.</p>
+      <div className="row"><label>Your name*<input name="name" required autoComplete="name" /></label><label>Firm name*<input name="firm" required autoComplete="organization" /></label></div>
+      <div className="row"><label>Phone / WhatsApp*<input name="phone" required inputMode="tel" autoComplete="tel" /></label><label>Email<input name="email" type="email" autoComplete="email" /></label></div>
+      <div className="row three"><label>City*<input name="city" required /></label><label>District<input name="district" /></label><label>State*<input name="state" required /></label></div>
+      <div className="row"><label>GSTIN<input name="gst" placeholder="If registered" /></label>
+        <label>Current business<select name="business"><option>Hardware / rope shop</option><option>Wholesaler / distributor</option><option>Agri inputs dealer</option><option>Fishing / marine supplies</option><option>Furniture / niwar trader</option><option>Government / tender supplier</option><option>Other</option></select></label></div>
+      <fieldset className="checks"><legend>Products you want to sell</legend>
+        {GROUPS.map((g) => <label key={g.id} className="check"><input type="checkbox" name="products" value={g.name} defaultChecked={g.id === 'pp-rope'} /> {g.name}</label>)}
+      </fieldset>
+      <div className="row"><label>Years in business<input name="years" inputMode="numeric" /></label>
+        <label>Expected monthly volume<select name="volume"><option>Under 1 ton</option><option>1–5 tons</option><option>5–20 tons</option><option>Over 20 tons</option></select></label></div>
+      <label>Area you can cover<input name="area" placeholder="e.g. Saurashtra, Rajkot district" /></label>
+      <label>Message<textarea name="msg" rows={3} placeholder="Anything else we should know" /></label>
       <div className="hero-btns">
         <button className="btn" type="submit" value="wa"><Icon.wa /> Send on WhatsApp</button>
         <button className="btn btn-line-d" type="submit" value="mail"><Icon.mail /> Send by email</button>

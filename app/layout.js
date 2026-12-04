@@ -1,14 +1,14 @@
 import './globals.css';
-import { SITE_URL, CO, IMG } from '@/lib/data';
+import { SITE_URL, CO, IMG, ONLINE } from '@/lib/data';
 import { Header, Effects } from '@/components/client';
 import { Footer } from '@/components/ui';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Harsh Poly Ropes Pvt. Ltd. | PP & HDPE Rope Manufacturer, Bhavnagar', template: '%s | Harsh Poly Ropes' },
-  description: 'ISI-marked PP ropes, HDPE ropes, plastic niwar and packet ropes from Bhavnagar, Gujarat. 8 units, 300+ tons a month, 2–45 mm.',
+  description: 'Manufacturer of polypropylene rope, HDPE rope and monofilament niwar in Bhavnagar, Gujarat: Polygold, Goldmedal, Everest, Supremo, 5 Star and more. ISI marked.',
   applicationName: CO.name,
-  keywords: ['PP rope manufacturer', 'polypropylene rope', 'HDPE rope', 'plastic niwar', 'rope manufacturer Gujarat', 'rope manufacturer Bhavnagar', 'ISI rope', 'Polygold rope'],
+  keywords: ['PP rope manufacturer', 'polypropylene rope', 'HDPE rope', 'monofilament niwar', 'niwar manufacturer Bhavnagar', 'rope manufacturer Gujarat', 'Polygold rope', 'Goldmedal rope', 'Everest rope', 'rope dealership'],
   formatDetection: { telephone: false },
   ...(process.env.BASE_PATH ? { robots: { index: false, follow: false } } : {}),
 };
@@ -28,7 +28,7 @@ const jsonLd = {
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 30 },
   taxID: CO.gst,
   address: { '@type': 'PostalAddress', streetAddress: CO.street, addressLocality: CO.city, addressRegion: CO.region, postalCode: CO.pin, addressCountry: 'IN' },
-  sameAs: [CO.facebook, CO.instagram, CO.youtube],
+  sameAs: ONLINE.filter((o) => o.name !== 'Google Maps').map((o) => o.url),
   contactPoint: [{ '@type': 'ContactPoint', telephone: CO.tel[0], contactType: 'sales', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] }],
 };
 

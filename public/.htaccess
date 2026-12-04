@@ -10,7 +10,8 @@ RewriteRule ^ https://www.harshpolyropes.com%{REQUEST_URI} [L,R=301]
 RewriteRule ^index\.php$ / [L,R=301]
 RewriteRule ^about\.php$ /about/ [L,R=301]
 RewriteRule ^product\.php$ /products/ [L,R=301]
-RewriteRule ^applications\.php$ /industries/ [L,R=301]
+RewriteRule ^applications\.php$ /applications/ [L,R=301]
+RewriteRule ^industries/?$ /applications/ [L,R=301]
 RewriteRule ^contact\.php$ /contact/ [L,R=301]
 <IfModule mod_expires.c>
   ExpiresActive On
