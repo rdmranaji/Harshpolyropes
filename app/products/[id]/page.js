@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { IMG, SITE_URL, PRODUCTS, APPLICATIONS, waLink, seo, groupOf, productsIn } from '@/lib/data';
+import { imgUrl, SITE_URL, PRODUCTS, APPLICATIONS, waLink, seo, groupOf, productsIn } from '@/lib/data';
 import { Icon, Thumb, ProductTile } from '@/components/ui';
 
 export const dynamicParams = false;
@@ -24,7 +24,7 @@ export default async function ProductPage({ params }) {
   const siblings = productsIn(p.group).filter((x) => x.id !== p.id);
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.full, description: p.desc, category: g.name,
-    ...(p.img ? { image: IMG + p.img } : {}), ...(p.model !== 'On request' ? { mpn: p.model } : {}),
+    ...(p.img ? { image: imgUrl(p.img) } : {}), ...(p.model !== 'On request' ? { mpn: p.model } : {}),
     brand: { '@type': 'Brand', name: p.name }, manufacturer: { '@id': SITE_URL + '/#org' }, url: `${SITE_URL}/products/${p.id}/`,
   };
   return (

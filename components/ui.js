@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, GROUPS, ONLINE, groupOf } from '@/lib/data';
+import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, GROUPS, ONLINE, groupOf, imgUrl } from '@/lib/data';
+import { SafeImg } from './safe-img';
 
 export const asset = (p) => (p.startsWith('/') ? BASE + p : p);
 
@@ -42,15 +43,17 @@ export function Stats({ cls = '' }) {
 
 /* Product photo, or a branded tile when no real photo exists yet (never a photo of a different product) */
 export function Thumb({ p, eager = false }) {
-  if (p.img) return <img src={IMG + p.img} alt={p.full} loading={eager ? 'eager' : 'lazy'} />;
   const g = groupOf(p);
-  return (
+  const tile = (
     <div className={`pthumb g-${p.group}`} role="img" aria-label={p.full}>
       <span className="pthumb-g">{g?.short}</span>
       <b>{p.name}</b>
       <span className="pthumb-b">Harsh Poly Ropes</span>
     </div>
   );
+  if (!p.img) return tile;
+  // photo sits on top of the tile; if the photo fails, the tile shows through
+  return <div className="pthumb-wrap">{tile}<SafeImg src={imgUrl(p.img)} alt={p.full} eager={eager} /></div>;
 }
 
 export function ProductTile({ p }) {
