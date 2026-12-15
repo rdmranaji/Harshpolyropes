@@ -123,7 +123,7 @@ export function Footer() {
         <div className="ftr-top">
           <div className="ftr-brand">
             <img className="logo" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd." width="190" height="60" loading="lazy" />
-            <p>Polypropylene rope, HDPE rope and monofilament niwar under 13 brands, manufactured in Bhavnagar, Gujarat. In the rope trade since 1980.</p>
+            <p>Yogi Group, since 1980. Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines: polypropylene rope, HDPE rope and monofilament niwar, from Bhavnagar, Gujarat.</p>
             <div className="certs"><span><Icon.shield /> ISI marked</span><span><Icon.shield /> BIS approved</span><span>MSME registered</span></div>
           </div>
           <div><h4>Company</h4><ul>{[['/', 'Home'], ['/about/', 'Company profile'], ...NAV().slice(1)].map(([h, t]) => <li key={h}><Link href={h}>{t === 'Dealers' ? 'Become a dealer' : t}</Link></li>)}</ul></div>
@@ -133,7 +133,7 @@ export function Footer() {
             <li><a href={asset(CO.brochure)} target="_blank" rel="noopener">Company profile (PDF)</a></li>
           </ul></div>
           <div><h4>Get in touch</h4><ul className="ci">
-            <li><a href={`tel:${CO.tel[0]}`}>{CO.phones[0]}</a></li><li><a href={`tel:${CO.tel[1]}`}>{CO.phones[1]}</a></li>
+            {CO.people.map(([n, show, tel]) => <li key={tel}><a href={`tel:${tel}`}>{n}: {show}</a></li>)}
             <li><a href={`mailto:${CO.email}`}>{CO.email}</a></li>
             <li><a href={CO.maps} target="_blank" rel="noopener">{CO.address}</a></li>
           </ul>

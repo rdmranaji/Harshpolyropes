@@ -59,9 +59,9 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
 </style></head><body>
 <section class="page cover">
   <img src="${logoL}" alt="Harsh Poly Ropes">
-  <div style="position:relative;z-index:1"><p class="eb">Company profile · ${new Date().getFullYear()}</p>
+  <div style="position:relative;z-index:1"><p class="eb">${esc(CO.group)} · Company profile · ${new Date().getFullYear()}</p>
   <h1>Engineered rope.<span>Trusted since 1980.</span></h1>
-  <p style="margin-top:6mm;max-width:130mm;opacity:.8">Manufacturer of polypropylene rope, HDPE rope and monofilament niwar from Bhavnagar, Gujarat. ISI-marked products with BIS approval.</p></div>
+  <p style="margin-top:6mm;max-width:130mm;opacity:.8">Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines from Bhavnagar, Gujarat. ISI-marked products with BIS approval.</p></div>
   <div class="facts"><div><b>1980</b><small>Group founded</small></div><div><b>8</b><small>Manufacturing units</small></div><div><b>300+</b><small>Tons per month</small></div><div><b>13</b><small>Product brands</small></div></div>
 </section>
 <section class="page">
@@ -75,7 +75,7 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
       <table>${spec}</table></div>
     <div><p class="eb">At a glance</p>
       <table>
-        <tr><th>Company</th><td>${esc(CO.name)}</td></tr>
+        <tr><th>Company</th><td>${esc(CO.name)} (${esc(CO.group)})</td></tr>
         <tr><th>Established</th><td>1980 (group)</td></tr>
         <tr><th>Capacity</th><td>300+ tons a month</td></tr>
         <tr><th>Facilities</th><td>8 manufacturing units</td></tr>
@@ -103,10 +103,10 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
   <p class="eb">Dealers &amp; bulk buyers</p><h2>Become a dealer</h2>
   <p>We are appointing dealers and distributors across India. Factory rates, 13 brands and steady supply. Apply at ${SITE_URL.replace('https://', '')}/dealer or WhatsApp us.</p>
   <div class="contact"><h3>Get in touch</h3><div class="g">
-    <div><small>WhatsApp / Call</small>${esc(CO.phones.join(' · '))}</div>
+    <div><small>Call / WhatsApp</small>${CO.people.map(([n, ph]) => `${esc(n)}: ${esc(ph)}`).join('<br>')}</div>
     <div><small>Email</small>${esc(CO.email)}</div>
     <div><small>Factory & office</small>${esc(CO.address)}</div>
-    <div><small>Website</small>${SITE_URL.replace('https://', '')}</div>
+    <div><small>Website &amp; updates</small>${SITE_URL.replace('https://', '')}<br>WhatsApp Channel: follow for latest prices</div>
   </div></div>
   <p class="eb" style="margin-top:8mm">Find us online</p>
   <ul class="ol">${online}</ul>

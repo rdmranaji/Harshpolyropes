@@ -20,6 +20,9 @@ const jsonLd = {
   '@type': 'Organization',
   '@id': SITE_URL + '/#org',
   name: CO.name,
+  alternateName: ['Harsh Poly Ropes', CO.group],
+  slogan: 'We Define Strength',
+  description: 'Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines in Bhavnagar, Gujarat.',
   url: SITE_URL,
   logo: SITE_URL + '/brand/logo.png',
   foundingDate: '1980',
@@ -29,7 +32,7 @@ const jsonLd = {
   taxID: CO.gst,
   address: { '@type': 'PostalAddress', streetAddress: CO.street, addressLocality: CO.city, addressRegion: CO.region, postalCode: CO.pin, addressCountry: 'IN' },
   sameAs: ONLINE.filter((o) => o.name !== 'Google Maps').map((o) => o.url),
-  contactPoint: [{ '@type': 'ContactPoint', telephone: CO.tel[0], contactType: 'sales', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] }],
+  contactPoint: CO.people.map(([n, , tel]) => ({ '@type': 'ContactPoint', name: n, telephone: tel, contactType: 'sales', availableLanguage: ['English', 'Hindi', 'Gujarati'] })),
 };
 
 export default function RootLayout({ children }) {

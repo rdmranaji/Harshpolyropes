@@ -9,7 +9,7 @@ export const metadata = seo({
 });
 
 const PROFILE = [
-  ['Company', CO.name], ['Established', '1980 (group)'], ['Products', 'Polypropylene rope, HDPE rope, monofilament niwar (13 brands)'],
+  ['Company', `${CO.name} (${CO.group})`], ['Business', 'Manufacturer, supplier, exporter and wholesaler of synthetic ropes & twines'], ['Established', '1980 (group)'], ['Products', 'Polypropylene rope, HDPE rope, monofilament niwar (13 brands)'],
   ['Capacity', '300+ tons a month, target 500'], ['Facilities', '8 manufacturing units, 25,000 sq ft factory'], ['Team', '30 people'],
   ['Certification', 'ISI marked, BIS approved'], ['Delivery', '15–20 days from order, across India'],
   ['Exhibitions', 'Plastindia 2026, Plastasia 2025, Plastfocus 2024'],
@@ -21,7 +21,7 @@ export default function About() {
       <PageHero eyebrow="Company profile" title="Four decades of" soft="rope making." sub="From one trading unit in 1980 to eight manufacturing units today." img="slides/slider2.jpg" />
       <section className="sec"><div className="wrap split">
         <div className="reveal"><p className="eyebrow">Our story</p><h2>Quality and strength are our motto</h2>
-          <p>Harsh Poly Ropes began in 1980 as a rope trading unit in Bhavnagar, Gujarat. As demand grew, we moved into manufacturing and opened new units one by one.</p>
+          <p>Harsh Poly Ropes, part of the Yogi Group, began in 1980 as a rope trading unit in Bhavnagar, Gujarat. As demand grew, we moved into manufacturing and opened new units one by one.</p>
           <p>Today the group runs eight manufacturing units with a capacity of more than 300 tons a month, and we are building towards 500. Our products carry the ISI mark with BIS approval.</p>
           <p>Every rope starts with quality raw material, because the people who buy from us, in fishing, farming, shipping and defence, depend on it holding.</p></div>
         <div className="split-img reveal"><img src={IMG + 'slides/slider1.jpg'} alt="Rope production at Harsh Poly Ropes" loading="lazy" /></div>

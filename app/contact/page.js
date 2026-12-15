@@ -4,7 +4,7 @@ import { QuoteForm } from '@/components/client';
 
 export const metadata = seo({
   title: 'Contact & Request a Quote',
-  description: 'Call, WhatsApp or email Harsh Poly Ropes for PP and HDPE rope prices. GIDC Chitra, Bhavnagar, Gujarat. We reply all seven days.',
+  description: 'Call Nirav Vachhani (+91 98256 21156) or Vikas Vachhani (+91 98252 08166), WhatsApp or email Harsh Poly Ropes for rope and niwar prices. GIDC Chitra, Bhavnagar.',
   path: '/contact/', image: 'product/10.jpg',
 });
 
@@ -15,9 +15,13 @@ export default function Contact() {
       <section className="sec"><div className="wrap contact">
         <div className="cinfo reveal">
           <a className="cline" href={waLink()} target="_blank" rel="noopener"><span className="ic"><Icon.wa /></span><span><small>WhatsApp</small>{CO.phones[0]}</span></a>
-          <a className="cline" href={`tel:${CO.tel[0]}`}><span className="ic"><Icon.phone /></span><span><small>Call</small>{CO.phones[0]}<br />{CO.phones[1]}</span></a>
+          {CO.people.map(([n, show, tel]) => (
+            <a key={tel} className="cline" href={`tel:${tel}`}><span className="ic"><Icon.phone /></span><span><small>Call {n}</small>{show}</span></a>
+          ))}
           <a className="cline" href={`mailto:${CO.email}`}><span className="ic"><Icon.mail /></span><span><small>Email</small>{CO.email}</span></a>
-          <a className="cline" href={CO.maps} target="_blank" rel="noopener"><span className="ic"><Icon.pin /></span><span><small>Factory &amp; office</small>{CO.address}</span></a>
+          <a className="cline" href={CO.maps} target="_blank" rel="noopener"><span className="ic"><Icon.pin /></span><span><small>Office &amp; factory</small>{CO.address}</span></a>
+          <a className="cline" href={CO.waChannel} target="_blank" rel="noopener"><span className="ic"><Icon.wa /></span><span><small>WhatsApp Channel</small>Latest prices &amp; updates</span></a>
+          <a className="cline" href={CO.card} target="_blank" rel="noopener"><span className="ic"><Icon.arrow /></span><span><small>Digital business card</small>Save our contact</span></a>
           <MapEmbed />
         </div>
         <QuoteForm />

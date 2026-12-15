@@ -24,7 +24,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-bg" style={{ backgroundImage: `url('${IMG}slides/slider1.jpg')` }} />
         <div className="wrap hero-in">
-          <p className="eyebrow rise">Rope manufacturers · Bhavnagar, India · Since 1980</p>
+          <p className="eyebrow rise">Yogi Group · Bhavnagar, India · Since 1980</p>
           <h1 className="rise d1">Engineered rope.<br /><span className="soft">Trusted for four decades.</span></h1>
           <p className="lead rise d2">ISI-marked polypropylene and HDPE ropes from eight manufacturing units, supplying traders, industry and government across India.</p>
           <div className="hero-btns rise d3">
@@ -37,7 +37,7 @@ export default function Home() {
 
       <section className="sec intro"><div className="wrap intro-in">
         <p className="eyebrow reveal">Who we are</p>
-        <p className="statement reveal">Harsh Poly Ropes makes <em>polypropylene rope, HDPE rope and monofilament niwar</em> under thirteen brands, for fishing fleets and farms, ports and factories, dealers and households across India.</p>
+        <p className="statement reveal">Harsh Poly Ropes, part of the <em>Yogi Group</em>, is a manufacturer, supplier, exporter and wholesaler of <em>synthetic ropes and twines</em>: polypropylene rope, HDPE rope and monofilament niwar under thirteen brands.</p>
         <div className="intro-pills reveal">
           <span><Icon.shield /> ISI marked, BIS approved</span><span><Icon.factory /> 8 manufacturing units</span>
           <span><Icon.layers /> 13 product brands</span><span><Icon.truck /> Dispatch in 15–20 days</span>
@@ -127,6 +127,16 @@ export default function Home() {
           <p className="muted">{CO.address}</p>
           <MapEmbed />
           <a className="tlink" style={{ marginTop: '1rem' }} href={CO.maps} target="_blank" rel="noopener">Get directions <Icon.arrow /></a></div>
+      </div></section>
+
+      <section className="sec stay"><div className="wrap stay-in reveal">
+        <div><p className="eyebrow">Stay connected</p><h2>Latest prices, launches<br /><span className="soft">and company news.</span></h2>
+          <ul className="stay-list"><li>Latest price updates</li><li>New product launches</li><li>Product information &amp; updates</li><li>Company news &amp; announcements</li></ul></div>
+        <div className="stay-btns">
+          <a className="btn btn-lg" href={CO.waChannel} target="_blank" rel="noopener"><Icon.wa /> Follow our WhatsApp Channel</a>
+          <a className="btn btn-lg btn-line" href={CO.instagram} target="_blank" rel="noopener">Instagram @yogicorp</a>
+          <a className="btn btn-lg btn-line" href={CO.facebook} target="_blank" rel="noopener">Facebook</a>
+        </div>
       </div></section>
 
       <section className="sec"><div className="wrap faq-in">
