@@ -107,6 +107,8 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
     <div><small>Email</small>${esc(CO.email)}</div>
     <div><small>Factory & office</small>${esc(CO.address)}</div>
     <div><small>Website &amp; updates</small>${SITE_URL.replace('https://', '')}<br>WhatsApp Channel: follow for latest prices</div>
+    <div><small>Bank details</small>${esc(CO.bank.holder)}<br>${esc(CO.bank.bank)}, ${esc(CO.bank.branch)}<br>A/c ${esc(CO.bank.acc)} · IFSC ${esc(CO.bank.ifsc)}</div>
+    <div><small>Before paying</small>We never change bank details by message. Call ${esc(CO.people[0][1])} to confirm.</div>
   </div></div>
   <p class="eb" style="margin-top:8mm">Find us online</p>
   <ul class="ol">${online}</ul>

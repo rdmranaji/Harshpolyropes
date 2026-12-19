@@ -1,5 +1,6 @@
 import { CO, waLink, seo } from '@/lib/data';
-import { Icon, PageHero, OnlineGrid, MapEmbed } from '@/components/ui';
+import { Icon, PageHero, OnlineGrid, MapEmbed, Verify, Reviews } from '@/components/ui';
+import { BankDetails } from '@/components/trust';
 import { QuoteForm } from '@/components/client';
 
 export const metadata = seo({
@@ -26,8 +27,14 @@ export default function Contact() {
         </div>
         <QuoteForm />
       </div></section>
+      <section className="sec pt0"><div className="wrap split top">
+        <BankDetails />
+        <div className="reveal"><p className="eyebrow">Company details</p><h2>Verify us</h2>
+          <p className="muted" style={{ margin: '1rem 0 0' }}>Every registration below can be checked on the government portal.</p></div>
+      </div><div className="wrap" style={{ marginTop: '2rem' }}><Verify /></div></section>
+      <section className="sec pt0"><div className="wrap"><Reviews /></div></section>
       <section className="sec soft-bg"><div className="wrap">
-        <div className="sec-h reveal"><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div></div>
+        <div className="sec-h reveal" id="online"><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div></div>
         <OnlineGrid />
       </div></section>
     </>

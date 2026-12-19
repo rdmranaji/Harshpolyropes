@@ -1,6 +1,6 @@
 import { IMG, CO, seo } from '@/lib/data';
 import Link from 'next/link';
-import { PageHero, Stats, OnlineGrid, Icon, asset } from '@/components/ui';
+import { PageHero, Stats, OnlineGrid, Verify, Icon, asset } from '@/components/ui';
 
 export const metadata = seo({
   title: 'Company Profile | Rope & Niwar Manufacturer Since 1980',
@@ -57,7 +57,9 @@ export default function About() {
         </div>
       </div></section>
       <section className="sec"><div className="wrap">
-        <div className="sec-h reveal"><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div>
+        <div className="sec-h reveal"><div><p className="eyebrow">Verify us</p><h2>Registrations &amp; proof</h2></div></div>
+        <Verify />
+        <div className="sec-h reveal" style={{ marginTop: '4rem' }}><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div>
           <Link className="tlink" href="/dealer/">Become a dealer <Icon.arrow /></Link></div>
         <OnlineGrid />
       </div></section>

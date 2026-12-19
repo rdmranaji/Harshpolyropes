@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, GROUPS, ONLINE, groupOf, imgUrl } from '@/lib/data';
+import { IMG, BASE, STATS, FAQ, CO, waLink, NAV, GROUPS, ONLINE, VERIFY, groupOf, imgUrl } from '@/lib/data';
 import { SafeImg } from './safe-img';
 
 export const asset = (p) => (p.startsWith('/') ? BASE + p : p);
@@ -81,6 +81,52 @@ export function OnlineGrid({ dark = false }) {
   );
 }
 
+export function Verify() {
+  return (
+    <div className="verify">
+      {VERIFY.map((x) => {
+        const inner = <><span className="ic"><Icon.shield /></span><div><b>{x.t}</b><span className="vv">{x.v}</span><small>{x.how}{x.url && ' →'}</small></div></>;
+        return x.url
+          ? <a key={x.t} className="verify-i reveal" href={x.url.startsWith('/') ? BASE + x.url : x.url} target={x.url.startsWith('/') ? undefined : '_blank'} rel="noopener">{inner}</a>
+          : <div key={x.t} className="verify-i reveal">{inner}</div>;
+      })}
+    </div>
+  );
+}
+
+export function Reviews() {
+  return (
+    <div className="reviews reveal">
+      <div className="stars" aria-hidden="true">★★★★★</div>
+      <div><h3>Bought from us? Tell others.</h3>
+        <p>Your Google review helps other buyers trust us, and helps us improve.</p></div>
+      <div className="cta-btns">
+        <a className="btn" href={CO.reviews} target="_blank" rel="noopener">Rate us on Google</a>
+        <a className="btn btn-line-d" href={CO.reviews} target="_blank" rel="noopener">Read our reviews</a>
+      </div>
+    </div>
+  );
+}
+
+export function VideoBlock() {
+  return (
+    <div className="vplaylist reveal">
+      <iframe src={`https://www.youtube-nocookie.com/embed/videoseries?list=UU${CO.ytChannelId.slice(2)}`} title="Harsh Poly Ropes videos" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+    </div>
+  );
+}
+
+/* Phones: one-tap WhatsApp / call bar */
+export function MobileBar() {
+  return (
+    <div className="mbar">
+      <a href={waLink()} target="_blank" rel="noopener" className="mbar-wa"><Icon.wa /> WhatsApp enquiry</a>
+      <a href={`tel:${CO.people[0][2]}`} className="mbar-call"><Icon.phone /> Call</a>
+    </div>
+  );
+}
+
 export function MapEmbed() {
   return (
     <iframe className="map" title="Harsh Poly Ropes factory location" loading="lazy"
@@ -147,6 +193,7 @@ export function Footer() {
         </div>
       </div></footer>
       <a className="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon.wa /></a>
+      <MobileBar />
     </>
   );
 }

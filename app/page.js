@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { IMG, CO, PRODUCTS, GROUPS, APPLICATIONS, ALL_INDUSTRIES, POSTS, BLOG_ENABLED, waLink, seo, productsIn } from '@/lib/data';
-import { Icon, Stats, ProductTile, Faq, PostCards, OnlineGrid, MapEmbed, asset } from '@/components/ui';
+import { Icon, Stats, ProductTile, Faq, PostCards, OnlineGrid, MapEmbed, Verify, Reviews, VideoBlock, asset } from '@/components/ui';
 
 export const metadata = seo({
   title: { absolute: 'Harsh Poly Ropes Pvt. Ltd. | PP & HDPE Rope Manufacturer, Bhavnagar' },
@@ -88,6 +88,18 @@ export default function Home() {
         </div>
       </div></section>
 
+      <section className="sec"><div className="wrap">
+        <div className="sec-h reveal"><div><p className="eyebrow">Verify us</p><h2>Don&apos;t take our word for it.<br /><span className="soft">Check it yourself.</span></h2></div>
+          <Link className="tlink" href="/contact/#bank">Bank &amp; company details <Icon.arrow /></Link></div>
+        <Verify />
+      </div></section>
+
+      <section className="sec dark"><div className="wrap">
+        <div className="sec-h reveal"><div><p className="eyebrow">Watch</p><h2>See our factory and ropes<br /><span className="soft">on YouTube.</span></h2></div>
+          <a className="tlink" href={CO.youtube} target="_blank" rel="noopener">Open channel <Icon.arrow /></a></div>
+        <VideoBlock />
+      </div></section>
+
       <section className="sec ind">
         <div className="wrap"><div className="sec-h reveal"><div><p className="eyebrow">Application-wise products</p><h2>Wherever something needs holding</h2></div>
           <Link className="tlink" href="/applications/">Full application guide <Icon.arrow /></Link></div></div>
@@ -138,6 +150,8 @@ export default function Home() {
           <a className="btn btn-lg btn-line" href={CO.facebook} target="_blank" rel="noopener">Facebook</a>
         </div>
       </div></section>
+
+      <section className="sec pt0"><div className="wrap"><Reviews /></div></section>
 
       <section className="sec"><div className="wrap faq-in">
         <div className="reveal"><p className="eyebrow">FAQ</p><h2>Before you order</h2>
