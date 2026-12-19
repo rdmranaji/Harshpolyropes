@@ -87,9 +87,58 @@ export function Verify() {
       {VERIFY.map((x) => {
         const inner = <><span className="ic"><Icon.shield /></span><div><b>{x.t}</b><span className="vv">{x.v}</span><small>{x.how}{x.url && ' →'}</small></div></>;
         return x.url
-          ? <a key={x.t} className="verify-i reveal" href={x.url.startsWith('/') ? BASE + x.url : x.url} target={x.url.startsWith('/') ? undefined : '_blank'} rel="noopener">{inner}</a>
+          ? <a key={x.t} className="verify-i reveal" href={x.url.startsWith('/') ? BASE + x.url : x.url} target={x.url.startsWith('/') && !x.url.endsWith('.pdf') ? undefined : '_blank'} rel="noopener">{inner}</a>
           : <div key={x.t} className="verify-i reveal">{inner}</div>;
       })}
+    </div>
+  );
+}
+
+export function Certificate() {
+  const c = CO.iso;
+  return (
+    <div className="cert reveal" id="iso">
+      <a className="cert-img" href={BASE + c.pdf} target="_blank" rel="noopener" aria-label="Open the ISO 9001 certificate (PDF)">
+        <img src={BASE + c.img} alt={`${c.std} certificate of registration, Harsh Poly Ropes Private Limited`} loading="lazy" width="910" height="1286" />
+      </a>
+      <div>
+        <p className="eyebrow">Certified quality</p>
+        <h2>{c.std}<br /><span className="soft">{c.name}</span></h2>
+        <dl className="kv kv-table">
+          <div><dt>Certificate no.</dt><dd>{c.no}</dd></div>
+          <div><dt>Certified by</dt><dd>{c.body}</dd></div>
+          <div><dt>Scope</dt><dd>{c.scope}</dd></div>
+          <div><dt>Registered site</dt><dd>{c.site}</dd></div>
+          <div><dt>Registered</dt><dd>{c.from}</dd></div>
+          <div><dt>Re-certification due</dt><dd>{c.until}, subject to yearly surveillance audits</dd></div>
+        </dl>
+        <div className="hero-btns">
+          <a className="btn" href={BASE + c.pdf} target="_blank" rel="noopener"><Icon.dl /> Download certificate</a>
+          <a className="btn btn-line-d" href={c.verify} target="_blank" rel="noopener">Verify at ici-uk.com <Icon.arrow /></a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function TestCertificate() {
+  const i = CO.isi;
+  return (
+    <div className="cert cert-flip reveal" id="test-certificate">
+      <div>
+        <img className="isi-mark" src={BASE + i.mark} alt={`ISI mark, ${i.std}, licence ${i.licence}, manufactured by Harsh Poly Ropes Pvt. Ltd.`} width="140" height="140" loading="lazy" />
+        <p className="eyebrow">Tested before dispatch</p>
+        <h2>ISI marked.<br /><span className="soft">Tested in our own lab.</span></h2>
+        <p className="muted" style={{ marginTop: '1rem' }}>Our {i.product.toLowerCase()} is made under BIS licence <b>{i.licence}</b> to <b>{i.std}</b>. Rope supplied against your order is tested in our in-house laboratory, and the test certificate records:</p>
+        <ul className="ticks" style={{ margin: '1.2rem 0 1.6rem' }}><li>Breaking load (kgf)</li><li>Factor of safety</li><li>Recommended safe load (kgf)</li><li>Coil length, invoice and bag number</li></ul>
+        <div className="hero-btns">
+          <a className="btn" href={BASE + i.sample} target="_blank" rel="noopener"><Icon.dl /> Sample test certificate</a>
+          <a className="btn btn-line-d" href={i.verify} target="_blank" rel="noopener">Check licence on bis.gov.in <Icon.arrow /></a>
+        </div>
+      </div>
+      <a className="cert-img" href={BASE + i.sample} target="_blank" rel="noopener" aria-label="Open the sample test certificate (PDF)">
+        <img src={BASE + i.img} alt={`Harsh Poly Ropes test certificate format, ${i.std}, ISI licence ${i.licence}`} loading="lazy" />
+      </a>
     </div>
   );
 }
@@ -170,7 +219,7 @@ export function Footer() {
           <div className="ftr-brand">
             <img className="logo" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd." width="190" height="60" loading="lazy" />
             <p>Yogi Group, since 1980. Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines: polypropylene rope, HDPE rope and monofilament niwar, from Bhavnagar, Gujarat.</p>
-            <div className="certs"><span><Icon.shield /> ISI marked</span><span><Icon.shield /> BIS approved</span><span>MSME registered</span></div>
+            <div className="certs"><a href={BASE + CO.iso.pdf} target="_blank" rel="noopener"><Icon.shield /> ISO 9001:2026</a><span><Icon.shield /> ISI {CO.isi.licence}</span><span><Icon.shield /> BIS approved</span><span>MSME registered</span></div>
           </div>
           <div><h4>Company</h4><ul>{[['/', 'Home'], ['/about/', 'Company profile'], ...NAV().slice(1)].map(([h, t]) => <li key={h}><Link href={h}>{t === 'Dealers' ? 'Become a dealer' : t}</Link></li>)}</ul></div>
           <div><h4>Products</h4><ul>

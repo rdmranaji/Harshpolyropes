@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { IMG, CO, PRODUCTS, GROUPS, APPLICATIONS, ALL_INDUSTRIES, POSTS, BLOG_ENABLED, waLink, seo, productsIn } from '@/lib/data';
-import { Icon, Stats, ProductTile, Faq, PostCards, OnlineGrid, MapEmbed, Verify, Reviews, VideoBlock, asset } from '@/components/ui';
+import { Icon, Stats, ProductTile, Faq, PostCards, OnlineGrid, MapEmbed, Verify, Reviews, VideoBlock, Certificate, TestCertificate, asset } from '@/components/ui';
 
 export const metadata = seo({
   title: { absolute: 'Harsh Poly Ropes Pvt. Ltd. | PP & HDPE Rope Manufacturer, Bhavnagar' },
@@ -26,7 +26,7 @@ export default function Home() {
         <div className="wrap hero-in">
           <p className="eyebrow rise">Yogi Group · Bhavnagar, India · Since 1980</p>
           <h1 className="rise d1">Engineered rope.<br /><span className="soft">Trusted for four decades.</span></h1>
-          <p className="lead rise d2">ISI-marked polypropylene and HDPE ropes from eight manufacturing units, supplying traders, industry and government across India.</p>
+          <p className="lead rise d2">ISO 9001:2026 certified. ISI-marked polypropylene and HDPE ropes from eight manufacturing units, supplying traders, industry and government across India.</p>
           <div className="hero-btns rise d3">
             <Link className="btn btn-lg" href="/products/">Explore products <Icon.arrow /></Link>
             <a className="btn btn-lg btn-glass" href={asset(CO.brochure)} target="_blank" rel="noopener"><Icon.dl /> Company profile (PDF)</a>
@@ -39,7 +39,7 @@ export default function Home() {
         <p className="eyebrow reveal">Who we are</p>
         <p className="statement reveal">Harsh Poly Ropes, part of the <em>Yogi Group</em>, is a manufacturer, supplier, exporter and wholesaler of <em>synthetic ropes and twines</em>: polypropylene rope, HDPE rope and monofilament niwar under thirteen brands.</p>
         <div className="intro-pills reveal">
-          <span><Icon.shield /> ISI marked, BIS approved</span><span><Icon.factory /> 8 manufacturing units</span>
+          <span><Icon.shield /> ISO 9001:2026 certified</span><span><Icon.shield /> ISI marked, BIS approved</span><span><Icon.factory /> 8 manufacturing units</span>
           <span><Icon.layers /> 13 product brands</span><span><Icon.truck /> Dispatch in 15–20 days</span>
         </div>
       </div></section>
@@ -92,6 +92,8 @@ export default function Home() {
         <div className="sec-h reveal"><div><p className="eyebrow">Verify us</p><h2>Don&apos;t take our word for it.<br /><span className="soft">Check it yourself.</span></h2></div>
           <Link className="tlink" href="/contact/#bank">Bank &amp; company details <Icon.arrow /></Link></div>
         <Verify />
+        <div style={{ marginTop: '3rem' }}><Certificate /></div>
+        <div style={{ marginTop: '1.5rem' }}><TestCertificate /></div>
       </div></section>
 
       <section className="sec dark"><div className="wrap">

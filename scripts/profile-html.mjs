@@ -61,7 +61,7 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
   <img src="${logoL}" alt="Harsh Poly Ropes">
   <div style="position:relative;z-index:1"><p class="eb">${esc(CO.group)} · Company profile · ${new Date().getFullYear()}</p>
   <h1>Engineered rope.<span>Trusted since 1980.</span></h1>
-  <p style="margin-top:6mm;max-width:130mm;opacity:.8">Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines from Bhavnagar, Gujarat. ISI-marked products with BIS approval.</p></div>
+  <p style="margin-top:6mm;max-width:130mm;opacity:.8">Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines from Bhavnagar, Gujarat. ISO 9001:2026 certified; ISI-marked products with BIS approval.</p></div>
   <div class="facts"><div><b>1980</b><small>Group founded</small></div><div><b>8</b><small>Manufacturing units</small></div><div><b>300+</b><small>Tons per month</small></div><div><b>13</b><small>Product brands</small></div></div>
 </section>
 <section class="page">
@@ -80,7 +80,7 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
         <tr><th>Capacity</th><td>300+ tons a month</td></tr>
         <tr><th>Facilities</th><td>8 manufacturing units</td></tr>
         <tr><th>Team</th><td>30 people</td></tr>
-        <tr><th>Certification</th><td>ISI marked, BIS approved</td></tr>
+        <tr><th>Certification</th><td>${esc(CO.iso.std)} (${esc(CO.iso.no)}, ICI UK)<br>ISI marked: ${esc(CO.isi.std)}, licence ${esc(CO.isi.licence)}<br>Test certificate with every order</td></tr>
         <tr><th>Delivery</th><td>15–20 days from order</td></tr>
         <tr><th>Exhibitions</th><td>Plastindia 2026, Plastasia 2025, Plastfocus 2024</td></tr>
         <tr><th>Directors</th><td>Nirav Vachhani (production)<br>Vikas Vachhani (marketing)</td></tr>

@@ -1,6 +1,6 @@
 import { IMG, CO, seo } from '@/lib/data';
 import Link from 'next/link';
-import { PageHero, Stats, OnlineGrid, Verify, Icon, asset } from '@/components/ui';
+import { PageHero, Stats, OnlineGrid, Verify, Certificate, TestCertificate, Icon, asset } from '@/components/ui';
 
 export const metadata = seo({
   title: 'Company Profile | Rope & Niwar Manufacturer Since 1980',
@@ -11,7 +11,7 @@ export const metadata = seo({
 const PROFILE = [
   ['Company', `${CO.name} (${CO.group})`], ['Business', 'Manufacturer, supplier, exporter and wholesaler of synthetic ropes & twines'], ['Established', '1980 (group)'], ['Products', 'Polypropylene rope, HDPE rope, monofilament niwar (13 brands)'],
   ['Capacity', '300+ tons a month, target 500'], ['Facilities', '8 manufacturing units, 25,000 sq ft factory'], ['Team', '30 people'],
-  ['Certification', 'ISI marked, BIS approved'], ['Delivery', '15–20 days from order, across India'],
+  ['Certification', 'ISO 9001:2026 (ICI UK, cert. ICI/1157402/26); ISI marked, BIS approved'], ['Delivery', '15–20 days from order, across India'],
   ['Exhibitions', 'Plastindia 2026, Plastasia 2025, Plastfocus 2024'],
 ];
 
@@ -59,6 +59,8 @@ export default function About() {
       <section className="sec"><div className="wrap">
         <div className="sec-h reveal"><div><p className="eyebrow">Verify us</p><h2>Registrations &amp; proof</h2></div></div>
         <Verify />
+        <div style={{ marginTop: '3rem' }}><Certificate /></div>
+        <div style={{ marginTop: '1.5rem' }}><TestCertificate /></div>
         <div className="sec-h reveal" style={{ marginTop: '4rem' }}><div><p className="eyebrow">Digital presence</p><h2>Find us online</h2></div>
           <Link className="tlink" href="/dealer/">Become a dealer <Icon.arrow /></Link></div>
         <OnlineGrid />

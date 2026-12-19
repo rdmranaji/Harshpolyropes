@@ -31,6 +31,8 @@ const jsonLd = {
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 30 },
   taxID: CO.gst,
   address: { '@type': 'PostalAddress', streetAddress: CO.street, addressLocality: CO.city, addressRegion: CO.region, postalCode: CO.pin, addressCountry: 'IN' },
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: `${CO.iso.std} ${CO.iso.name}`, credentialCategory: 'certification',
+    identifier: CO.iso.no, recognizedBy: { '@type': 'Organization', name: CO.iso.body, url: CO.iso.verify }, validUntil: '2029-12-17' },
   sameAs: ONLINE.filter((o) => o.name !== 'Google Maps').map((o) => o.url),
   contactPoint: CO.people.map(([n, , tel]) => ({ '@type': 'ContactPoint', name: n, telephone: tel, contactType: 'sales', availableLanguage: ['English', 'Hindi', 'Gujarati'] })),
 };
