@@ -54,10 +54,10 @@ export default async function ProductPage({ params }) {
         </div>
       </section>
 
-      {g.buyers && (
+      {(p.buyers || g.buyers) && (
         <section className="sec"><div className="wrap">
-          <div className="sec-h reveal"><div><p className="eyebrow">Who buys</p><h2>Who buys {p.name} from us</h2></div></div>
-          <div className="app-chips reveal">{g.buyers.map((b) => <span key={b}>{b}</span>)}</div>
+          <div className="sec-h reveal"><div><p className="eyebrow">Who buys</p><h2>{p.buyers ? `Where ${p.name} is used` : `Who buys ${p.name} from us`}</h2></div></div>
+          <div className="app-chips reveal">{(p.buyers || g.buyers).map((b) => <span key={b}>{b}</span>)}</div>
         </div></section>
       )}
 
