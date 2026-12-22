@@ -547,3 +547,4 @@ body:has(.dform) .mbar{display:none} body:has(.dform) .cta{display:none}
 .pgroup-photos{margin-top:2rem}.pgroup-photos h3{margin:0 0 1rem}
 .pthumb-wrap .safe-img{z-index:2}
 .pd-img .pthumb-wrap .safe-img,.ptile-img .pthumb-wrap .safe-img{object-fit:contain;background:#fff}
+.app-chips span{padding:.65rem 1.1rem;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:.92rem;background:#fff;min-height:44px;display:inline-flex;align-items:center}
