@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { GROUPS, productsIn } from '@/lib/data';
 
 const SEND_TO = '918488848868'; // Global Web Guru (Ranaji) WhatsApp — receives the filled form
+const MAIL_TO = 'ravi@globalwebguru.com'; // Global Web Guru (Ranaji) email — receives the filled form
 const KEY = 'hpr-details-form-v1';
 
 const PRODUCT_FIELDS = [
@@ -33,7 +34,8 @@ export default function DetailsForm() {
     if (!rows.length && !photo) return [];
     return [`*${p.full}*`, ...rows.map(([l, v]) => `- ${l}: ${v}`), ...(photo ? [`- ${photo}`] : []), ''];
   };
-  const send = (only) => {
+  const [msg, setMsg] = useState('');
+  const build = (only) => {
     const prods = (only ? [only] : GROUPS.flatMap((g) => productsIn(g.id)));
     const lines = ['*Harsh Poly Ropes – website details*', d.name ? `Filled by: ${d.name}` : '', ''];
     prods.forEach((p) => lines.push(...productLines(p)));
@@ -41,8 +43,19 @@ export default function DetailsForm() {
       const g = GENERAL.map(([k, l]) => [l, d[k]]).filter(([, v]) => v);
       if (g.length) { lines.push('*General*'); g.forEach(([l, v]) => lines.push(`- ${l}: ${v}`)); }
     }
-    const text = lines.filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n').trim();
-    window.open(`https://wa.me/${SEND_TO}?text=${encodeURIComponent(text)}`, '_blank');
+    return lines.filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n').trim();
+  };
+  const send = (only, via = 'wa') => {
+    const text = build(only);
+    if (via === 'wa') { window.open(`https://wa.me/${SEND_TO}?text=${encodeURIComponent(text)}`, '_blank'); return; }
+    const plain = text.replace(/\*/g, '').replace('Photo: sending on WhatsApp', 'Photo: sending separately');
+    if (via === 'copy') {
+      navigator.clipboard?.writeText(plain).then(() => setMsg('Copied. Paste it into an email to ' + MAIL_TO + '.'), () => setMsg('Could not copy on this device. Use the email button.'));
+      return;
+    }
+    const subject = `Harsh Poly Ropes – website details${only ? ` (${only.full})` : ''}${d.name ? ` from ${d.name}` : ''}`;
+    window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plain + '\n\nPhotos: please attach them to this email.')}`;
+    setMsg('Your email app should open with everything filled in. Attach the photos and press send.');
   };
   const filled = (p) => PRODUCT_FIELDS.some(([f]) => d[`${p.id}.${f}`]) || d[`${p.id}.photo`];
 
@@ -50,7 +63,7 @@ export default function DetailsForm() {
     <div className="dform">
       <div className="dform-intro">
         <h2>Website details form</h2>
-        <p className="muted">Fill what you know for each product. Your answers save on this phone automatically, so you can stop and come back. When done, tap <b>Send all on WhatsApp</b>. Then send each product photo on WhatsApp with the product name.</p>
+        <p className="muted">Fill what you know for each product. Your answers save on this phone automatically, so you can stop and come back. When done, tap <b>Send all on WhatsApp</b> or <b>Send all by email</b>. Send each product photo with the product name, on WhatsApp or attached to the email.</p>
         <label>Your name<input value={d.name || ''} onChange={(e) => set('name', e.target.value)} placeholder="Nirav Vachhani" /></label>
       </div>
       {GROUPS.map((g) => (
@@ -66,7 +79,10 @@ export default function DetailsForm() {
                   </label>
                 ))}
                 <label className="check"><input type="checkbox" checked={!!d[`${p.id}.photo`]} onChange={(e) => set(`${p.id}.photo`, e.target.checked)} /> I will send this product's photo on WhatsApp</label>
-                <button type="button" className="btn btn-line-d" onClick={() => send(p)}>Send only {p.name} on WhatsApp</button>
+                <div className="hero-btns">
+                  <button type="button" className="btn btn-line-d" onClick={() => send(p)}>Send only {p.name} on WhatsApp</button>
+                  <button type="button" className="btn btn-line-d" onClick={() => send(p, 'mail')}>Email only {p.name}</button>
+                </div>
               </div>
             </details>
           ))}
@@ -81,8 +97,13 @@ export default function DetailsForm() {
         </div>
       </section>
       <div className="dform-send">
-        <button type="button" className="btn btn-lg" onClick={() => send(null)}>Send all on WhatsApp</button>
-        <p className="muted">Opens WhatsApp with everything written out. Just press send.</p>
+        <div className="hero-btns">
+          <button type="button" className="btn btn-lg" onClick={() => send(null)}>Send all on WhatsApp</button>
+          <button type="button" className="btn btn-lg btn-line-d" onClick={() => send(null, 'mail')}>Send all by email</button>
+          <button type="button" className="btn btn-line-d" onClick={() => send(null, 'copy')}>Copy all answers</button>
+        </div>
+        <p className="muted">WhatsApp or your email app opens with everything written out. Just press send. In email you can also attach the product photos.</p>
+        {msg && <p className="form-done" role="status">{msg}</p>}
       </div>
     </div>
   );
