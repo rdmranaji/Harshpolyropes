@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { IMG, APPLICATIONS, SECTORS, ALL_INDUSTRIES, PRODUCTS, productsIn, GROUPS, seo } from '@/lib/data';
+import { IMG, imgUrl, APPLICATIONS, SECTORS, ALL_INDUSTRIES, PRODUCTS, productsIn, GROUPS, seo } from '@/lib/data';
 import { Icon, PageHero } from '@/components/ui';
 
 export const metadata = seo({
@@ -23,7 +23,7 @@ export default function Applications() {
               : a.groups.flatMap(productsIn);
             return (
               <article className="app reveal" id={a.id} key={a.id}>
-                <div className={`app-img${a.img ? '' : ' app-img-none'}`} style={a.img ? { backgroundImage: `url('${IMG}${a.img}')` } : undefined}>
+                <div className={`app-img${a.img ? '' : ' app-img-none'}`} style={a.img ? { backgroundImage: `url('${imgUrl(a.img)}')` } : undefined}>
                   {!a.img && <span>{a.name}</span>}
                 </div>
                 <div className="app-txt">

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { IMG, CO, PRODUCTS, GROUPS, APPLICATIONS, ALL_INDUSTRIES, POSTS, BLOG_ENABLED, waLink, seo, productsIn } from '@/lib/data';
+import { IMG, CO, PRODUCTS, GROUPS, APPLICATIONS, ALL_INDUSTRIES, POSTS, BLOG_ENABLED, waLink, seo, productsIn, imgUrl } from '@/lib/data';
 import { Icon, Stats, ProductTile, Faq, PostCards, OnlineGrid, MapEmbed, Verify, Reviews, VideoBlock, Certificate, TestCertificate, asset } from '@/components/ui';
 
 export const metadata = seo({
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="cats cats-3">
           {GROUPS.map((g) => (
             <Link className={`cat-tile reveal${g.img ? '' : ' cat-tile-none'}`} key={g.id} href={`/products/#${g.id}`}>
-              {g.img && <img src={IMG + g.img} alt={g.name} loading="lazy" />}
+              {g.img && <img src={imgUrl(g.img)} alt={g.name} loading="lazy" />}
               <div><span className="cat-count">{productsIn(g.id).length} brands</span><h3>{g.name}</h3><p>{g.d}</p><span className="circ"><Icon.arrow /></span></div>
             </Link>
           ))}
@@ -58,7 +58,7 @@ export default function Home() {
       </div></section>
 
       <section className="flagship"><div className="wrap flag-in">
-        <div className="flag-img reveal"><img src={IMG + flag.img} alt={flag.full} loading="lazy" /><span className="flag-badge">Flagship</span></div>
+        <div className="flag-img reveal"><img src={imgUrl(flag.img)} alt={flag.full} loading="lazy" /><span className="flag-badge">Flagship</span></div>
         <div className="flag-txt reveal">
           <p className="eyebrow">Model {flag.model}</p><h2>Polygold<br /><span className="soft">polypropylene rope</span></h2>
           <p className="lead">{flag.desc}</p>
@@ -108,7 +108,7 @@ export default function Home() {
         <div className="marquee" aria-hidden="true"><div>{[...ALL_INDUSTRIES, ...ALL_INDUSTRIES].map((i, n) => <span key={n}>{i}</span>)}</div></div>
         <div className="wrap ind-row">
           {APPLICATIONS.filter((a) => a.img).slice(0, 4).map((a) => (
-            <Link className="ind-card reveal" key={a.id} href={`/applications/#${a.id}`} style={{ '--img': `url('${IMG}${a.img}')` }}>
+            <Link className="ind-card reveal" key={a.id} href={`/applications/#${a.id}`} style={{ '--img': `url('${imgUrl(a.img)}')` }}>
               <span>{a.name}<small>{a.groups.map((g) => GROUPS.find((x) => x.id === g).short).join(' · ')}</small></span>
             </Link>
           ))}
