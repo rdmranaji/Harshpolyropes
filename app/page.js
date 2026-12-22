@@ -11,7 +11,7 @@ export const metadata = seo({
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    ['What sizes do you make?', 'PP ropes from 2 mm to 45 mm diameter, in the length, colour and breaking strength you need.'],
+    ['What sizes do you make?', 'PP ropes from 2 mm to 44 mm diameter, in the length, colour and breaking strength you need.'],
     ['How long does supply take?', 'Usually 15 to 20 days after the order is confirmed.'],
   ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
