@@ -527,3 +527,19 @@ a.verify-i:hover{border-color:var(--ink);transform:translateY(-2px)}
 .cert-flip{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 @media (max-width:980px){.cert-flip{grid-template-columns:1fr}}
 .isi-mark{width:120px;height:auto;border-radius:10px;background:#fff;padding:6px;margin-bottom:1.2rem;box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}
+/* client details form (private) */
+.dform{display:grid;gap:1.6rem}
+.dform-intro{display:grid;gap:.8rem}
+.dform label{display:grid;gap:.35rem;font-size:.88rem;font-weight:600}
+.dform input,.dform textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;font-weight:400;background:#fff}
+.dform input:focus,.dform textarea:focus{outline:none;border-color:var(--ink)}
+.dform-group h3{font-size:1.3rem;margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent)}
+.dform-p{border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;background:var(--stone)}
+.dform-p summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;font:600 1.02rem var(--fd);min-height:52px}
+.dform-p summary::-webkit-details-marker{display:none}
+.dform-p summary em{font:600 .75rem var(--fb);font-style:normal;background:#25d366;color:#fff;padding:.2rem .6rem;border-radius:999px}
+.dform-fields{display:grid;gap:.9rem;padding:0 1.1rem 1.2rem}
+.dform .check{display:flex;align-items:center;gap:.6rem;font-weight:500;min-height:44px}
+.dform .check input{width:20px;height:20px}
+.dform-send{position:sticky;bottom:0;background:#fff;padding:1rem 0;border-top:1px solid var(--line);display:grid;gap:.4rem;justify-items:start}
+body:has(.dform) .mbar{display:none} body:has(.dform) .cta{display:none}
