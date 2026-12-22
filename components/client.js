@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IMG, BASE, CO, NAV, PRODUCTS, GROUPS, productsIn } from '@/lib/data';
+import { IMG, BASE, CO, NAV, PRODUCTS, GROUPS, productsIn, imgUrl } from '@/lib/data';
 import { Icon, ProductTile } from './ui';
 
 /* Header: transparent over the hero, solid on scroll, full-screen menu on mobile */
@@ -113,6 +113,7 @@ export function ProductBrowser() {
         <div className="pgroup" key={g.id}>
           <div className="pgroup-h"><h2>{g.name}</h2><p>{g.intro}</p></div>
           <div className="ptiles">{list.map((p) => <ProductTile key={p.id} p={p} />)}</div>
+          {g.photos && <div className="pgroup-photos"><h3>{g.name} colours &amp; designs</h3><Gallery images={g.photos} alt={g.name} /></div>}
         </div>
       ))}
       {!shown.length && <p className="muted empty">No match. <Link className="ul" href="/contact/#quote">Tell us what you need</Link> and we will check.</p>}
@@ -230,7 +231,7 @@ export function DealerForm() {
 }
 
 /* Gallery with lightbox */
-export function Gallery({ images }) {
+export function Gallery({ images, alt }) {
   const [src, setSrc] = useState(null);
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && setSrc(null);
@@ -240,8 +241,8 @@ export function Gallery({ images }) {
     <>
       <div className="ggrid">
         {images.map((s, n) => (
-          <button className="gtile reveal" key={s} onClick={() => setSrc(IMG + s)} aria-label={`Open photo ${n + 1}`}>
-            <img src={IMG + s} alt={`Harsh Poly Ropes photo ${n + 1}`} loading="lazy" />
+          <button className="gtile reveal" key={s} onClick={() => setSrc(imgUrl(s))} aria-label={`Open photo ${n + 1}`}>
+            <img src={imgUrl(s)} alt={alt ? `${alt} ${n + 1}` : `Harsh Poly Ropes photo ${n + 1}`} loading="lazy" />
           </button>
         ))}
       </div>

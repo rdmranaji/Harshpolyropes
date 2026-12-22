@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { imgUrl, SITE_URL, PRODUCTS, APPLICATIONS, waLink, seo, groupOf, productsIn } from '@/lib/data';
 import { Icon, Thumb, ProductTile } from '@/components/ui';
+import { Gallery } from '@/components/client';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return PRODUCTS.map((p) => ({ id: p.id })); }
@@ -52,6 +53,13 @@ export default async function ProductPage({ params }) {
           </div>
         </div>
       </section>
+
+      {g.photos && (
+        <section className="sec"><div className="wrap">
+          <div className="sec-h reveal"><div><p className="eyebrow">Photos</p><h2>{g.name} colours &amp; designs</h2></div></div>
+          <Gallery images={g.photos} alt={g.name} />
+        </div></section>
+      )}
 
       {apps.length > 0 && (
         <section className="sec soft-bg"><div className="wrap">
