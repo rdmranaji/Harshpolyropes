@@ -78,7 +78,7 @@ export default function DetailsForm() {
                     <textarea rows={f === 'specs' || f === 'notes' ? 3 : 2} value={d[`${p.id}.${f}`] || ''} placeholder={ph} onChange={(e) => set(`${p.id}.${f}`, e.target.value)} />
                   </label>
                 ))}
-                <label className="check"><input type="checkbox" checked={!!d[`${p.id}.photo`]} onChange={(e) => set(`${p.id}.photo`, e.target.checked)} /> I will send this product's photo on WhatsApp</label>
+                <label className="check"><input type="checkbox" checked={!!d[`${p.id}.photo`]} onChange={(e) => set(`${p.id}.photo`, e.target.checked)} /> I will send this product's photo (WhatsApp or email)</label>
                 <div className="hero-btns">
                   <button type="button" className="btn btn-line-d" onClick={() => send(p)}>Send only {p.name} on WhatsApp</button>
                   <button type="button" className="btn btn-line-d" onClick={() => send(p, 'mail')}>Email only {p.name}</button>
