@@ -120,6 +120,17 @@ export function ProductBrowser() {
   );
 }
 
+/* Save the enquiry on our server (stored in the admin panel + emailed to info@). Fire-and-forget:
+   on hosts without PHP (e.g. the GitHub preview) it simply fails and WhatsApp/email still work. */
+const saveEnquiry = (type, lines, website) => {
+  const fields = {};
+  lines.forEach((l) => { const i = l.indexOf(': '); if (i > 0) fields[l.slice(0, i)] = l.slice(i + 2); });
+  try {
+    fetch(`${BASE}/api/enquiry.php`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, fields, website, page: window.location.pathname }) }).catch(() => {});
+  } catch {}
+};
+
 const sendTo = (via, title, lines) => {
   const text = [`*${title}*`, ...lines].join('\n');
   if (via === 'mail') window.location.href = `mailto:${CO.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text.replace(/\*/g, ''))}`;
@@ -130,7 +141,13 @@ const ProductOptions = () => GROUPS.map((g) => (
 ));
 
 /* Quote form: sends the filled details to WhatsApp or email */
+const Honeypot = () => (
+  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1 }} />
+);
+const Thanks = () => <p className="form-done" role="status">Thank you. Your enquiry is saved and our team will contact you shortly.</p>;
+
 export function QuoteForm() {
+  const [done, setDone] = useState(false);
   const [product, setProduct] = useState(PRODUCTS[0].id);
   useEffect(() => {
     const pre = new URLSearchParams(window.location.search).get('product');
@@ -144,13 +161,15 @@ export function QuoteForm() {
     for (const [k, v] of new FormData(e.currentTarget).entries()) {
       if (!v) continue;
       if (k === 'product') lines.push('Product: ' + (PRODUCTS.find((p) => p.id === v)?.full || 'Other / not sure'));
-      else lines.push(`${label[k] || k}: ${v}`);
+      else if (k !== 'website') lines.push(`${label[k] || k}: ${v}`);
     }
+    saveEnquiry(new URLSearchParams(window.location.search).get('product') ? 'product' : 'quote', lines, e.currentTarget.website?.value);
     sendTo(via, 'New enquiry from website', lines);
+    setDone(true);
   };
   return (
     <form className="qform reveal" id="quote" onSubmit={submit}>
-      <h2>Request a quote</h2><p className="muted">Fill this in and send it on WhatsApp or email in one tap.</p>
+      <h2>Request a quote</h2><p className="muted">Fill this in and send it on WhatsApp or email in one tap.</p><Honeypot />
       <div className="row"><label>Name*<input name="name" required autoComplete="name" /></label><label>Company<input name="company" autoComplete="organization" /></label></div>
       <div className="row"><label>Phone / WhatsApp*<input name="phone" required inputMode="tel" autoComplete="tel" /></label><label>City<input name="city" /></label></div>
       <div className="row">
@@ -164,12 +183,14 @@ export function QuoteForm() {
         <button className="btn" type="submit" value="wa"><Icon.wa /> Send on WhatsApp</button>
         <button className="btn btn-line-d" type="submit" value="mail"><Icon.mail /> Send by email</button>
       </div>
+      {done && <Thanks />}
     </form>
   );
 }
 
 /* Dealer / distributor application */
 export function DealerForm() {
+  const [done, setDone] = useState(false);
   const submit = (e) => {
     e.preventDefault();
     const via = e.nativeEvent.submitter?.value || 'wa';
@@ -177,14 +198,16 @@ export function DealerForm() {
     const label = { name: 'Name', firm: 'Firm name', phone: 'Phone / WhatsApp', email: 'Email', city: 'City', district: 'District', state: 'State',
       gst: 'GSTIN', business: 'Current business', years: 'Years in business', volume: 'Expected monthly volume', area: 'Area to cover', msg: 'Message' };
     const lines = [];
-    for (const [k, v] of fd.entries()) if (v && k !== 'products') lines.push(`${label[k] || k}: ${v}`);
+    for (const [k, v] of fd.entries()) if (v && k !== 'products' && k !== 'website') lines.push(`${label[k] || k}: ${v}`);
     const prods = fd.getAll('products');
     if (prods.length) lines.push('Interested in: ' + prods.join(', '));
+    saveEnquiry('dealer', lines, fd.get('website'));
     sendTo(via, 'New dealer application from website', lines);
+    setDone(true);
   };
   return (
     <form className="qform reveal" id="dealer-form" onSubmit={submit}>
-      <h2>Dealer application</h2><p className="muted">Takes two minutes. Our marketing team will call you back.</p>
+      <h2>Dealer application</h2><p className="muted">Takes two minutes. Our marketing team will call you back.</p><Honeypot />
       <div className="row"><label>Your name*<input name="name" required autoComplete="name" /></label><label>Firm name*<input name="firm" required autoComplete="organization" /></label></div>
       <div className="row"><label>Phone / WhatsApp*<input name="phone" required inputMode="tel" autoComplete="tel" /></label><label>Email<input name="email" type="email" autoComplete="email" /></label></div>
       <div className="row three"><label>City*<input name="city" required /></label><label>District<input name="district" /></label><label>State*<input name="state" required /></label></div>
@@ -201,6 +224,7 @@ export function DealerForm() {
         <button className="btn" type="submit" value="wa"><Icon.wa /> Send on WhatsApp</button>
         <button className="btn btn-line-d" type="submit" value="mail"><Icon.mail /> Send by email</button>
       </div>
+      {done && <Thanks />}
     </form>
   );
 }

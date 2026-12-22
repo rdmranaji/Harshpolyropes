@@ -543,3 +543,4 @@ a.verify-i:hover{border-color:var(--ink);transform:translateY(-2px)}
 .dform .check input{width:20px;height:20px}
 .dform-send{position:sticky;bottom:0;background:#fff;padding:1rem 0;border-top:1px solid var(--line);display:grid;gap:.4rem;justify-items:start}
 body:has(.dform) .mbar{display:none} body:has(.dform) .cta{display:none}
+.form-done{background:#e7f6ec;color:#14532d;padding:.8rem 1rem;border-radius:12px;font-weight:600}

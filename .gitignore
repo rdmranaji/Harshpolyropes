@@ -7,3 +7,8 @@ out/
 
 .profile.html
 .profile-data.mjs
+
+# one-time admin setup code: created only when packaging for hosting
+public/api/data/setup-code.txt
+public/api/data/*.sqlite*
+public/api/data/settings.json
