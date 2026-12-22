@@ -6,5 +6,6 @@ const nextConfig = {
   trailingSlash: true,          // /about/ -> about/index.html, works on Apache/cPanel without rewrites
   images: { unoptimized: true },
   basePath,
+  env: { BASE_PATH: basePath }, // also inline into client components (gallery, forms)
 };
 export default nextConfig;
