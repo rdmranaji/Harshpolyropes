@@ -12,3 +12,6 @@ out/
 public/api/data/setup-code.txt
 public/api/data/*.sqlite*
 public/api/data/settings.json
+
+# unwatermarked photo originals: keep private, never publish
+assets/originals/
