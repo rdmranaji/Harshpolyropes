@@ -61,10 +61,10 @@ export default async function ProductPage({ params }) {
         </div></section>
       )}
 
-      {g.photos && (
+      {(p.photos || g.photos) && (
         <section className="sec"><div className="wrap">
-          <div className="sec-h reveal"><div><p className="eyebrow">Photos</p><h2>{g.name} colours &amp; designs</h2></div></div>
-          <Gallery images={g.photos} alt={g.name} />
+          <div className="sec-h reveal"><div><p className="eyebrow">Photos</p><h2>{p.photos ? `${p.full}: coils & packets` : `${g.name} colours & designs`}</h2></div></div>
+          <Gallery images={p.photos || g.photos} alt={p.photos ? p.full : g.name} />
         </div></section>
       )}
 
