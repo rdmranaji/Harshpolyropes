@@ -23,8 +23,7 @@ export function Header() {
   return (
     <header className={`hdr${solid ? ' solid' : ''}`}><div className="wrap">
       <Link className="brand" href="/" aria-label="Harsh Poly Ropes home">
-        <img className="logo logo-l" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd. – We Define Strength" width="160" height="50" />
-        <img className="logo logo-d" src={`${BASE}/brand/logo.png`} alt="" aria-hidden="true" width="160" height="50" />
+        <img className="logo" src={`${BASE}/brand/logo.png`} alt="Harsh Poly Ropes Pvt. Ltd. – We Define Strength" width="160" height="50" />
       </Link>
       <nav className="nav" aria-label="Main">
         {NAV().map(([h, t]) => (

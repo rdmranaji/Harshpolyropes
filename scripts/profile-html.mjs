@@ -9,7 +9,6 @@ const D = await import(url.pathToFileURL(tmp).href);
 fs.unlinkSync(tmp);
 const { CO, GROUPS, PRODUCTS, APPLICATIONS, ONLINE, SITE_URL } = D;
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'public/brand/logo.png')).toString('base64');
-const logoL = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'public/brand/logo-light.png')).toString('base64');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const fam = GROUPS.map((g) => {
   const items = PRODUCTS.filter((p) => p.group === g.id).map((p) => `<li><b>${esc(p.full)}</b>${p.model !== 'On request' ? ` <span class="m">${esc(p.model)}</span>` : ''}</li>`).join('');
@@ -29,7 +28,7 @@ h1,h2,h3{font-family:Sora,Arial,sans-serif;letter-spacing:-.02em;line-height:1.1
 .page{width:210mm;height:297mm;padding:18mm 18mm 16mm;position:relative;page-break-after:always;overflow:hidden}
 .cover{background:#0b0c0e;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
 .cover:after{content:"";position:absolute;right:-60mm;bottom:-50mm;width:170mm;height:170mm;border-radius:50%;background:repeating-linear-gradient(135deg,rgba(247,166,33,.22) 0 5mm,transparent 5mm 12mm)}
-.cover img{width:95mm}
+.cover img{width:80mm;display:block}
 .cover h1{font-size:34pt;font-weight:600;max-width:150mm;position:relative;z-index:1}
 .cover h1 span{display:block;font-weight:300;opacity:.55}
 .cover .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;border-top:1px solid rgba(255,255,255,.2);padding-top:6mm;position:relative;z-index:1}
@@ -58,7 +57,7 @@ ul.ol{list-style:none;padding:0;columns:2;font-size:9.3pt}ul.ol li{margin-bottom
 .foot{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:#8a8e95}
 </style></head><body>
 <section class="page cover">
-  <img src="${logoL}" alt="Harsh Poly Ropes">
+  <span style="display:inline-block;background:#fff;border-radius:4mm;padding:3mm 5mm;width:max-content"><img src="${logo}" alt="Harsh Poly Ropes"></span>
   <div style="position:relative;z-index:1"><p class="eb">${esc(CO.group)} · Company profile · ${new Date().getFullYear()}</p>
   <h1>Engineered rope.<span>Trusted since 1980.</span></h1>
   <p style="margin-top:6mm;max-width:130mm;opacity:.8">Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines from Bhavnagar, Gujarat. ISO 9001:2026 certified; ISI-marked products with BIS approval.</p></div>

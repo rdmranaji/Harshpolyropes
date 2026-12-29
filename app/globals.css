@@ -51,11 +51,6 @@ body.on-dark .hdr:not(.solid){background:transparent;box-shadow:none;color:#fff;
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:84px}
 .brand{display:inline-flex;position:relative}
 .logo{height:58px;width:auto;display:block}
-.logo-d{position:absolute;inset:0;opacity:0;transition:opacity .35s}
-.hdr .logo-l{transition:opacity .35s}
-.hdr.solid .logo-d,body:not(.on-dark) .hdr .logo-d{opacity:1}
-.hdr.solid .logo-l,body:not(.on-dark) .hdr .logo-l{opacity:0}
-body.menu .hdr .logo-l{opacity:1} body.menu .hdr .logo-d{opacity:0}
 .ftr-brand .logo{height:60px}
 .nav{display:flex;gap:1.7rem;font-weight:500;font-size:.94rem;white-space:nowrap}
 .nav a{position:relative;opacity:.82;transition:opacity .2s}
@@ -406,7 +401,6 @@ body.menu .hdr .logo-l{opacity:1} body.menu .hdr .logo-d{opacity:0}
 .pd-title{font-size:clamp(2.2rem,4.4vw,3.6rem);margin:.6rem 0 0;line-height:1.02}
 .pd-hero .pdetail{padding:0;border:0}
 body:has(.pd-hero) .hdr:not(.solid){background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-body:has(.pd-hero) .hdr .logo-d{opacity:1} body:has(.pd-hero) .hdr .logo-l{opacity:0}
 .app-chips{display:flex;flex-wrap:wrap;gap:.6rem}
 .app-chips a{padding:.65rem 1.1rem;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:.92rem;background:#fff;transition:.2s;min-height:44px;display:inline-flex;align-items:center}
 .app-chips a:hover{border-color:var(--ink)}
@@ -548,3 +542,9 @@ body:has(.dform) .mbar{display:none} body:has(.dform) .cta{display:none}
 .pthumb-wrap .safe-img{z-index:2}
 .pd-img .pthumb-wrap .safe-img,.ptile-img .pthumb-wrap .safe-img{object-fit:contain;background:#fff}
 .app-chips span{padding:.65rem 1.1rem;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:.92rem;background:#fff;min-height:44px;display:inline-flex;align-items:center}
+
+/* Logo is always the client's original artwork (never recoloured). On dark areas it sits on a white plate. */
+.hdr .brand{border-radius:12px;transition:background .35s,padding .35s}
+body.on-dark .hdr:not(.solid) .brand,body.menu .hdr .brand{background:#fff;padding:6px 12px}
+body:has(.pd-hero) .hdr .brand{background:none;padding:0}
+.logo-plate{display:inline-block;background:#fff;border-radius:12px;padding:8px 14px}

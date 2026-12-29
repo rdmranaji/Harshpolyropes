@@ -1,6 +1,6 @@
 """Make web logos from the master logo file (white background JPG/PNG).
 Usage: python3 scripts/make-logo.py assets/logo-master.jpg  (logo from the client brief)
-Writes public/brand/logo.png (colour, transparent), logo-light.png (white text for dark backgrounds),
+Writes public/brand/logo.png (original colours, transparent background; used everywhere, on a white plate over dark areas),
 public/brand/mark.png and app/icon.png + app/apple-icon.png (the S mark, for browser tabs / phones)."""
 import sys
 from PIL import Image
@@ -52,7 +52,7 @@ for y in range(h):
         r, g, b, a = d[x, y]
         if a and max(r, g, b) - min(r, g, b) < 60 and not (bx0 <= x <= bx1 and by0 <= y <= by1):
             d[x, y] = (255, 255, 255, a)
-light.save("public/brand/logo-light.png", optimize=True)
+# (logo-light removed: client wants the original colours everywhere)
 
 # square mark for favicon / app icon
 mark = src.crop((box[0], box[1], gap, box[3]))

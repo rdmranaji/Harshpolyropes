@@ -217,7 +217,7 @@ export function Footer() {
       <footer className="ftr"><div className="wrap">
         <div className="ftr-top">
           <div className="ftr-brand">
-            <img className="logo" src={`${BASE}/brand/logo-light.png`} alt="Harsh Poly Ropes Pvt. Ltd." width="190" height="60" loading="lazy" />
+            <span className="logo-plate"><img className="logo" src={`${BASE}/brand/logo.png`} alt="Harsh Poly Ropes Pvt. Ltd." width="190" height="60" loading="lazy" /></span>
             <p>Yogi Group, since 1980. Manufacturer, supplier, exporter and wholesaler of synthetic ropes and twines: polypropylene rope, HDPE rope and monofilament niwar, from Bhavnagar, Gujarat.</p>
             <div className="certs"><a href={BASE + CO.iso.pdf} target="_blank" rel="noopener"><Icon.shield /> ISO 9001:2026</a><span><Icon.shield /> ISI {CO.isi.licence}</span><span><Icon.shield /> BIS approved</span><span>MSME registered</span></div>
           </div>
